@@ -44,4 +44,17 @@ void initialiser_liste_categorie(Liste_categorie *liste);
  */
 void liberer_liste_categorie(Liste_categorie *liste);
 
+
+/**
+ * Ajoute une nouvelle categorie a une liste de categories.
+ *
+ * Cette fonction cree une nouvelle categorie avec le nom specifie et l'ajoute a la liste
+ * de categories passee en parametre. Si une categorie avec le meme nom existe deja dans la liste, la
+ * fonction ne fait rien.
+ *
+ * @param liste_cat Un pointeur vers la liste de categories a laquelle ajouter la nouvelle categorie.
+ * @param nom_cat Le nom de la nouvelle catégorie a ajouter.
+ */
+void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat);
+
 #endif
