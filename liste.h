@@ -44,4 +44,7 @@ void initialiser_liste_categorie(Liste_categorie *liste);
  */
 void liberer_liste_categorie(Liste_categorie *liste);
 
+
+void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat);
+
 #endif
