@@ -25,6 +25,6 @@ typedef struct {
 } Liste_categorie;
 
 
-
+void initialisation_liste_categorie(Liste_categorie *liste);
 
 #endif
