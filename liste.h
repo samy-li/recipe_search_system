@@ -1,0 +1,60 @@
+#ifndef LISTE_H
+#define LISTE_h
+
+// recette
+struct Recette {
+    char *nom_recette;
+    struct Recette *recette_suivante;
+};
+
+typedef struct {
+    struct Recette *recette_head;
+    int size;
+} Liste_recette;
+
+// categorie
+struct Categorie {
+    char *nom_categorie;
+    struct Categorie *categorie_suivante;
+    struct Recette *liste_recette;
+};
+
+typedef struct {
+    struct Categorie *categorie_head;
+    int size;
+} Liste_categorie;
+
+/**
+ * Initialise la liste cahainee de categories.
+ * 
+ * Cette fonction initialise les champs appropries d'une liste chainee de categories.
+ * 
+ * @param liste Un pointeur vers la liste de categories a initialiser.
+ */
+void initialiser_liste_categorie(Liste_categorie *liste);
+
+
+/**
+ * Libere la memoire allouee pour une liste chainee de categories.
+ *
+ * Cette fonction libère la memoire allouee pour une liste de categories, y compris
+ * celle allouee pour chaque element de la liste.
+ *
+ * @param liste Un pointeur vers la liste de categories à liberer.
+ */
+void liberer_liste_categorie(Liste_categorie *liste);
+
+
+/**
+ * Ajoute une nouvelle categorie a une liste de categories.
+ *
+ * Cette fonction cree une nouvelle categorie avec le nom specifie et l'ajoute a la liste
+ * de categories passee en parametre. Si une categorie avec le meme nom existe deja dans la liste, la
+ * fonction ne fait rien.
+ *
+ * @param liste_cat Un pointeur vers la liste de categories a laquelle ajouter la nouvelle categorie.
+ * @param nom_cat Le nom de la nouvelle catégorie a ajouter.
+ */
+void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat);
+
+#endif
