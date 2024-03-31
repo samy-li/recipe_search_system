@@ -57,4 +57,7 @@ void liberer_liste_categorie(Liste_categorie *liste);
  */
 void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat);
 
+
+void ajouter_recette_a_categorie(Liste_categorie *liste, char *nom_categorie, char *nom_recette);
+
 #endif
