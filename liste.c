@@ -93,3 +93,41 @@ void lire_categories_et_recettes(Liste_categorie * liste,
    }
    fclose(fichier);
 }
+
+
+void merge(struct Categorie * categories[], int gauche, int milieu, int droite) {
+   int taille_gauche = milieu - gauche + 1;
+   int taille_droite = droite - milieu;
+
+   struct Categorie * gauche_categories[taille_gauche], * droite_categories[taille_droite];
+
+   for (int i = 0; i < taille_gauche; i++)
+      gauche_categories[i] = categories[gauche + i];
+   for (int j = 0; j < taille_droite; j++)
+      droite_categories[j] = categories[milieu + 1 + j];
+
+   int indice_gauche = 0, indice_droite = 0, indice_courant = gauche;
+
+   while (indice_gauche < taille_gauche && indice_droite < taille_droite) {
+      if (strcmp(gauche_categories[indice_gauche] -> nom_categorie, droite_categories[indice_droite] -> nom_categorie) <= 0) {
+         categories[indice_courant] = gauche_categories[indice_gauche];
+         indice_gauche++;
+      } else {
+         categories[indice_courant] = droite_categories[indice_droite];
+         indice_droite++;
+      }
+      indice_courant++;
+   }
+
+   while (indice_gauche < taille_gauche) {
+      categories[indice_courant] = gauche_categories[indice_gauche];
+      indice_gauche++;
+      indice_courant++;
+   }
+
+   while (indice_droite < taille_droite) {
+      categories[indice_courant] = droite_categories[indice_droite];
+      indice_droite++;
+      indice_courant++;
+   }
+}
