@@ -60,4 +60,6 @@ void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat);
 
 void ajouter_recette_a_categorie(Liste_categorie *liste, char *nom_categorie, char *nom_recette);
 
+void afficher_contenu_liste(Liste_categorie *liste);
+
 #endif
