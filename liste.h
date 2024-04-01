@@ -45,6 +45,9 @@ void initialiser_liste_categorie(Liste_categorie *liste);
 void liberer_liste_categorie(Liste_categorie *liste);
 
 
+void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier);
+
+
 /**
  * Ajoute une nouvelle categorie a une liste de categories.
  *
