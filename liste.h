@@ -50,6 +50,8 @@ void liberer_liste_categorie(Liste_categorie *liste);
 
 void merge(struct Categorie *categories[], int gauche, int milieu, int droite);
 
+void mergeSort(struct Categorie *categories[], int debut, int fin);
+
 
 void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier);
 
