@@ -61,3 +61,35 @@ void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat) {
    liste_cat->categorie_head = cat;
    liste_cat->size++;
 }
+
+void lire_categories_et_recettes(Liste_categorie * liste,
+   const char * nom_fichier) {
+   FILE * fichier = fopen(nom_fichier, "r");
+   if (fichier == NULL) {
+      fprintf(stderr, "Erreur lors de l'ouverture du fichier %s\n", nom_fichier);
+      exit(EXIT_FAILURE);
+   }
+
+   char buffer[120];
+
+   while (fgets(buffer, sizeof(buffer), fichier) != NULL) {
+      char * token = strtok(buffer, "[]");
+      // vu qu'on divise la ligne en tokens delimite par le  caractere "[" ou "]"
+      // donc forcement le token qui commence juste apres "[" et se termine juste avant "]" correspond a une categorie
+      int inside_brackets = 0; // Permet de verifier si nous somme a l'interieur des crochets
+      char * nom_categorie = NULL;
+      char * recette = token;
+
+      while (token != NULL) {
+         if (inside_brackets) {
+            nom_categorie = token;
+            ajouter_categorie(liste, nom_categorie);
+            ajouter_recette_a_categorie(liste, nom_categorie, recette);
+         }
+
+         inside_brackets = !inside_brackets; // Inverser et remettre a 0 lorsqu'on sort des crochets
+         token = strtok(NULL, "[]");
+      }
+   }
+   fclose(fichier);
+}
