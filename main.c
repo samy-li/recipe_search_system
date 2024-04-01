@@ -16,6 +16,7 @@ int main(int argc, char **argv){
    initialiser_liste_categorie(liste_categorie);
 
    lire_categories_et_recettes(liste_categorie, argv[1]);
+   afficher_structure_donnees(liste_categorie);
 
 
    return 0;
