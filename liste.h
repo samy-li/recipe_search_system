@@ -45,6 +45,12 @@ void initialiser_liste_categorie(Liste_categorie *liste);
 void liberer_liste_categorie(Liste_categorie *liste);
 
 
+//pour le tri des categories et recettes j'ai choisi d'utiliser l'algorithme merge & sort
+
+
+void merge(struct Categorie *categories[], int gauche, int milieu, int droite);
+
+
 void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier);
 
 
