@@ -93,3 +93,18 @@ void lire_categories_et_recettes(Liste_categorie * liste,
    }
    fclose(fichier);
 }
+
+
+void afficher_structure_donnees(Liste_categorie * liste) {
+   struct Categorie * categorie = liste -> categorie_head;
+   while (categorie != NULL) {
+      printf("Categorie : %s\n", categorie -> nom_categorie);
+      printf("Recettes :\n");
+      struct Recette * recette = categorie -> liste_recette;
+      while (recette != NULL) {
+         printf("- %s\n", recette -> nom_recette);
+         recette = recette -> recette_suivante;
+      }
+      categorie = categorie -> categorie_suivante;
+   }
+}
