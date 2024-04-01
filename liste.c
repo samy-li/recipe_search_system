@@ -142,3 +142,38 @@ void mergeSort(struct Categorie * categories[], int debut, int fin) {
       merge(categories, debut, milieu, fin);
    }
 }
+
+void ajouter_recette_a_categorie(Liste_categorie * liste, char *nom_categorie, char * nom_recette) {
+      // Recherche de la categorie correspondante dans la liste
+    struct Categorie * categorie = liste -> categorie_head;
+    while (categorie != NULL) {
+       if (strcmp(categorie -> nom_categorie, nom_categorie) == 0) {
+        // Une fois trouvee, ajoute le nom de la recette a cette categorie
+       struct Recette * recette = malloc(sizeof(struct Recette));
+       if (recette == NULL) {
+         fprintf(stderr, "Erreur lors de l'allocation de memoire pour une recette\n");
+         exit(-1);
+       }
+       recette -> nom_recette = malloc(strlen(nom_recette) + 1);
+      if (recette -> nom_recette == NULL) {
+         fprintf(stderr, "Erreur lors de l'allocation de memoire pour le nom  d'une recette\n");
+         exit(-1);
+      }
+      strcpy(recette -> nom_recette, nom_recette);
+      recette -> recette_suivante = NULL;
+
+      // Ajoute la recette à la categorie
+      if (categorie -> liste_recette == NULL) {
+         categorie -> liste_recette = recette; // Si la liste de recettes est vide
+      } else {
+           // Sinon, parcourt la liste jusqu'à la dernière recette
+      struct Recette * derniere_recette = categorie -> liste_recette;
+      while (derniere_recette -> recette_suivante != NULL) {
+         derniere_recette = derniere_recette -> recette_suivante;
+        }
+        // Ajoute la nouvelle recette à la fin de la liste
+        derniere_recette -> recette_suivante = recette;
+        }
+       }
+    }
+}
