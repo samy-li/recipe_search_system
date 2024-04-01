@@ -73,6 +73,8 @@ void ajouter_recette_a_categorie(Liste_categorie *liste, char *nom_categorie, ch
 
 void afficher_contenu_liste(Liste_categorie *liste);
 
+void trier_liste_categorie(Liste_categorie *liste)
+
 
 void afficher_structure_donnees(Liste_categorie *liste);
 
