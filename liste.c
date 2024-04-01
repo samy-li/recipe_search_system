@@ -131,3 +131,14 @@ void merge(struct Categorie * categories[], int gauche, int milieu, int droite) 
       indice_courant++;
    }
 }
+
+void mergeSort(struct Categorie * categories[], int debut, int fin) {
+   if (debut < fin) {
+      int milieu = debut + (fin - debut) / 2;
+
+      mergeSort(categories, debut, milieu);
+      mergeSort(categories, milieu + 1, fin);
+
+      merge(categories, debut, milieu, fin);
+   }
+}
