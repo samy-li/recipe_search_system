@@ -190,4 +190,7 @@ void afficher_structure_donnees(Liste_categorie * liste) {
       }
       categorie = categorie -> categorie_suivante;
    }
+
+   fprintf(stderr, "Erreur : Categorie non trouvée\n");
+   
 }
