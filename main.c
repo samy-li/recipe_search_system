@@ -12,6 +12,9 @@ int main(int argc, char **argv){
     }
 
 
+   Liste_categorie *liste_categorie = malloc(sizeof(Liste_categorie));
+   initialiser_liste_categorie(liste_categorie);
+
 
    return 0;
 }

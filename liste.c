@@ -5,7 +5,7 @@
 
 
 
-void initialisation_liste_categorie(Liste_categorie *liste) {
+void initialiser_liste_categorie(Liste_categorie *liste) {
     liste->size = 0;
     liste->categorie_head = NULL;
 }
@@ -95,16 +95,85 @@ void lire_categories_et_recettes(Liste_categorie * liste,
 }
 
 
-void afficher_structure_donnees(Liste_categorie * liste) {
-   struct Categorie * categorie = liste -> categorie_head;
-   while (categorie != NULL) {
-      printf("Categorie : %s\n", categorie -> nom_categorie);
-      printf("Recettes :\n");
-      struct Recette * recette = categorie -> liste_recette;
-      while (recette != NULL) {
-         printf("- %s\n", recette -> nom_recette);
-         recette = recette -> recette_suivante;
+void merge(struct Categorie * categories[], int gauche, int milieu, int droite) {
+   int taille_gauche = milieu - gauche + 1;
+   int taille_droite = droite - milieu;
+
+   struct Categorie * gauche_categories[taille_gauche], * droite_categories[taille_droite];
+
+   for (int i = 0; i < taille_gauche; i++)
+      gauche_categories[i] = categories[gauche + i];
+   for (int j = 0; j < taille_droite; j++)
+      droite_categories[j] = categories[milieu + 1 + j];
+
+   int indice_gauche = 0, indice_droite = 0, indice_courant = gauche;
+
+   while (indice_gauche < taille_gauche && indice_droite < taille_droite) {
+      if (strcmp(gauche_categories[indice_gauche] -> nom_categorie, droite_categories[indice_droite] -> nom_categorie) <= 0) {
+         categories[indice_courant] = gauche_categories[indice_gauche];
+         indice_gauche++;
+      } else {
+         categories[indice_courant] = droite_categories[indice_droite];
+         indice_droite++;
       }
-      categorie = categorie -> categorie_suivante;
+      indice_courant++;
    }
+
+   while (indice_gauche < taille_gauche) {
+      categories[indice_courant] = gauche_categories[indice_gauche];
+      indice_gauche++;
+      indice_courant++;
+   }
+
+   while (indice_droite < taille_droite) {
+      categories[indice_courant] = droite_categories[indice_droite];
+      indice_droite++;
+      indice_courant++;
+   }
+}
+
+void mergeSort(struct Categorie * categories[], int debut, int fin) {
+   if (debut < fin) {
+      int milieu = debut + (fin - debut) / 2;
+
+      mergeSort(categories, debut, milieu);
+      mergeSort(categories, milieu + 1, fin);
+
+      merge(categories, debut, milieu, fin);
+   }
+}
+
+void ajouter_recette_a_categorie(Liste_categorie * liste, char *nom_categorie, char * nom_recette) {
+      // Recherche de la categorie correspondante dans la liste
+    struct Categorie * categorie = liste -> categorie_head;
+    while (categorie != NULL) {
+       if (strcmp(categorie -> nom_categorie, nom_categorie) == 0) {
+        // Une fois trouvee, ajoute le nom de la recette a cette categorie
+       struct Recette * recette = malloc(sizeof(struct Recette));
+       if (recette == NULL) {
+         fprintf(stderr, "Erreur lors de l'allocation de memoire pour une recette\n");
+         exit(-1);
+       }
+       recette -> nom_recette = malloc(strlen(nom_recette) + 1);
+      if (recette -> nom_recette == NULL) {
+         fprintf(stderr, "Erreur lors de l'allocation de memoire pour le nom  d'une recette\n");
+         exit(-1);
+      }
+      strcpy(recette -> nom_recette, nom_recette);
+      recette -> recette_suivante = NULL;
+
+      // Ajoute la recette à la categorie
+      if (categorie -> liste_recette == NULL) {
+         categorie -> liste_recette = recette; // Si la liste de recettes est vide
+      } else {
+           // Sinon, parcourt la liste jusqu'à la dernière recette
+      struct Recette * derniere_recette = categorie -> liste_recette;
+      while (derniere_recette -> recette_suivante != NULL) {
+         derniere_recette = derniere_recette -> recette_suivante;
+        }
+        // Ajoute la nouvelle recette à la fin de la liste
+        derniere_recette -> recette_suivante = recette;
+        }
+       }
+    }
 }
