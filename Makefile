@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Werror -Wextra -std=C11
+CFLAGS = -Wall -Werror -Wextra -std=c11
 SOURCES = main.c liste.c stats.c tests.c
 
 compile:
