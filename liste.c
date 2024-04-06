@@ -252,3 +252,15 @@ void merge_recettes(struct Recette ** recettes, int debut, int milieu, int fin) 
       indice_courant++;
    }
 }
+
+
+void mergeSort_recettes(struct Recette ** recettes, int debut, int fin) {
+   if (debut < fin) {
+      int milieu = debut + (fin - debut) / 2;
+
+      mergeSort_recettes(recettes, debut, milieu);
+      mergeSort_recettes(recettes, milieu + 1, fin);
+
+      merge_recettes(recettes, debut, milieu, fin);
+   }
+}
