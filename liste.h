@@ -75,6 +75,10 @@ void afficher_contenu_liste(Liste_categorie *liste);
 
 void trier_liste_categorie(Liste_categorie *liste);
 
+void merge_recettes(struct Recette **recettes, int debut, int milieu, int fin);
+
+void mergeSort_recettes(struct Recette ** recettes, int debut, int fin);
+
 
 void afficher_structure_donnees(Liste_categorie *liste);
 
