@@ -194,3 +194,24 @@ void afficher_structure_donnees(Liste_categorie * liste) {
    fprintf(stderr, "Erreur : Categorie non trouvée\n");
    
 }
+
+void trier_liste_categorie(Liste_categorie * liste) {
+   if (liste == NULL || liste -> size <= 1)
+      return;
+
+   struct Categorie * arr[liste -> size];
+   int i = 0;
+
+   struct Categorie * current_cat = liste -> categorie_head;
+   while (current_cat != NULL) {
+      arr[i++] = current_cat;
+      current_cat = current_cat -> categorie_suivante;
+   }
+
+   mergeSort(arr, 0, liste -> size - 1);
+
+   liste -> categorie_head = arr[0];
+   for (int j = 0; j < liste -> size - 1; j++)
+      arr[j] -> categorie_suivante = arr[j + 1];
+   arr[liste -> size - 1] -> categorie_suivante = NULL;
+}
