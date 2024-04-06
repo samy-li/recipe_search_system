@@ -215,3 +215,40 @@ void trier_liste_categorie(Liste_categorie * liste) {
       arr[j] -> categorie_suivante = arr[j + 1];
    arr[liste -> size - 1] -> categorie_suivante = NULL;
 }
+
+void merge_recettes(struct Recette ** recettes, int debut, int milieu, int fin) {
+   int taille_gauche = milieu - debut + 1;
+   int taille_droite = fin - milieu;
+
+   struct Recette * gauche_recettes[taille_gauche], * droite_recettes[taille_droite];
+
+   for (int i = 0; i < taille_gauche; i++)
+      gauche_recettes[i] = recettes[debut + i];
+   for (int j = 0; j < taille_droite; j++)
+      droite_recettes[j] = recettes[milieu + 1 + j];
+
+   int indice_gauche = 0, indice_droite = 0, indice_courant = debut;
+
+   while (indice_gauche < taille_gauche && indice_droite < taille_droite) {
+      if (strcmp(gauche_recettes[indice_gauche] -> nom_recette, droite_recettes[indice_droite] -> nom_recette) <= 0) {
+         recettes[indice_courant] = gauche_recettes[indice_gauche];
+         indice_gauche++;
+      } else {
+         recettes[indice_courant] = droite_recettes[indice_droite];
+         indice_droite++;
+      }
+      indice_courant++;
+   }
+
+   while (indice_gauche < taille_gauche) {
+      recettes[indice_courant] = gauche_recettes[indice_gauche];
+      indice_gauche++;
+      indice_courant++;
+   }
+
+   while (indice_droite < taille_droite) {
+      recettes[indice_courant] = droite_recettes[indice_droite];
+      indice_droite++;
+      indice_courant++;
+   }
+}
