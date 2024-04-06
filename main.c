@@ -15,6 +15,9 @@ int main(int argc, char **argv){
    Liste_categorie *liste_categorie = malloc(sizeof(Liste_categorie));
    initialiser_liste_categorie(liste_categorie);
 
+   lire_categories_et_recettes(liste_categorie, argv[1]);
+   afficher_structure_donnees(liste_categorie);
+
 
    return 0;
 }
