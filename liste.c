@@ -2,6 +2,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
+#include<ctype.h>
 
 
 
@@ -281,4 +282,34 @@ void mergeSort_recettes(struct Recette ** recettes, int debut, int fin) {
 
       merge_recettes(recettes, debut, milieu, fin);
    }
+}
+
+void rechercher_par_categorie(Liste_categorie * liste, char * categorie_recherchee) {
+
+   // Parcourir la liste des categories pour trouver la categorie correspondante
+   struct Categorie * categorie = liste -> categorie_head;
+   while (categorie != NULL) {
+      char categorie_actuelle[100];
+      strcpy(categorie_actuelle, categorie -> nom_categorie);
+
+      // Convertir le nom de la categorie actuelle en minuscules pour la comparaison insensible à la casse
+      for (int i = 0; categorie_actuelle[i]; i++) {
+         categorie_actuelle[i] = tolower(categorie_actuelle[i]);
+      }
+
+      // Si la categorie correspond à celle recherchee, afficher les recettes
+      if (strcmp(categorie_actuelle, categorie_recherchee) == 0) {
+         printf("Recettes dans la categorie \"%s\" :\n", categorie -> nom_categorie);
+         struct Recette * recette = categorie -> liste_recette;
+         while (recette != NULL) {
+            printf("- %s\n", recette -> nom_recette);
+            recette = recette -> recette_suivante;
+         }
+         return; // Terminer la fonction après avoir affiche les recettes
+      }
+      categorie = categorie -> categorie_suivante;
+   }
+
+   // Si la categorie n'est pas trouvee, afficher un message
+   printf("Cette categorie n'existe pas\n");
 }
