@@ -82,4 +82,7 @@ void mergeSort_recettes(struct Recette ** recettes, int debut, int fin);
 
 void afficher_structure_donnees(Liste_categorie *liste);
 
+
+void rechercher_par_categorie(Liste_categorie *liste,char *categorie_recherchee);
+
 #endif
