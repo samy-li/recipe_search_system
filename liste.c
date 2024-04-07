@@ -62,9 +62,8 @@ void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat) {
    liste_cat->size++;
 }
 
-void lire_categories_et_recettes(Liste_categorie * liste,
-   const char * nom_fichier) {
-   FILE * fichier = fopen(nom_fichier, "r");
+void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier) {
+   FILE *fichier = fopen(nom_fichier, "r");
    if (fichier == NULL) {
       fprintf(stderr, "Erreur lors de l'ouverture du fichier %s\n", nom_fichier);
       exit(EXIT_FAILURE);
@@ -73,12 +72,12 @@ void lire_categories_et_recettes(Liste_categorie * liste,
    char buffer[120];
 
    while (fgets(buffer, sizeof(buffer), fichier) != NULL) {
-      char * token = strtok(buffer, "[]");
+      char *token = strtok(buffer, "[]");
       // vu qu'on divise la ligne en tokens delimite par le  caractere "[" ou "]"
       // donc forcement le token qui commence juste apres "[" et se termine juste avant "]" correspond a une categorie
       int inside_brackets = 0; // Permet de verifier si nous somme a l'interieur des crochets
-      char * nom_categorie = NULL;
-      char * recette = token;
+      char *nom_categorie = NULL;
+      char *recette = token;
 
       while (token != NULL) {
          if (inside_brackets) {
@@ -174,8 +173,27 @@ void ajouter_recette_a_categorie(Liste_categorie * liste, char *nom_categorie, c
         // Ajoute la nouvelle recette à la fin de la liste
         derniere_recette -> recette_suivante = recette;
         }
-       }
-    }
+      // Trie la liste des recettes de la catégorie en ordre alphabétique
+   struct Recette * recettes_array[liste -> size];
+   int i = 0;
+   struct Recette * current_recette = categorie -> liste_recette;
+   while (current_recette != NULL) {
+      recettes_array[i++] = current_recette;
+      current_recette = current_recette -> recette_suivante;
+   }
+   mergeSort_recettes(recettes_array, 0, i - 1);
+   categorie -> liste_recette = recettes_array[0];
+   for (int j = 0; j < i - 1; j++) {
+      recettes_array[j] -> recette_suivante = recettes_array[j + 1];
+   }
+   recettes_array[i - 1] -> recette_suivante = NULL;
+
+   return; // Sort de la fonction après avoir ajouté la recette
+   }
+   categorie = categorie -> categorie_suivante; // Passe à la catégorie suivante
+   }
+   // Si la catégorie n'est pas trouvée, affiche un message d'erreur
+   fprintf(stderr, "Erreur : Categorie non trouvée\n");
 }
 
 void afficher_structure_donnees(Liste_categorie * liste) {
