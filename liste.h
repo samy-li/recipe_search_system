@@ -86,6 +86,6 @@ void afficher_structure_donnees(Liste_categorie *liste);
 void rechercher_par_categorie(Liste_categorie *liste,char *categorie_recherchee);
 
 
-void rechercher_par_categorie_mot_cle(Liste_categorie liste_categorie,char *nom_categorie,char  *mot_cle);
+void rechercher_par_categorie_mot_cle(Liste_categorie *liste_categorie,char *nom_categorie,char  *mot_cle);
 
 #endif
