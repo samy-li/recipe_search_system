@@ -3,6 +3,7 @@
 #include "liste.h"
 #include "stats.h"
 #include "tests.h"
+#include <ctype.h>
 
 
 int main(int argc, char **argv){
@@ -18,6 +19,31 @@ int main(int argc, char **argv){
    lire_categories_et_recettes(liste_categorie, argv[1]);
    trier_liste_categorie(liste_categorie);
    afficher_structure_donnees(liste_categorie);
+
+    // Demander à l'utilisateur de saisir une instruction
+    // Si seul le nom de la catégorie est fourni, effectuer une recherche par catégorie
+    char entree_utilisateur[100]; // Supposons que la longueur maximale de l'entrée utilisateur est de 100 caractères
+
+    printf("Veuillez saisir votre recherche (categorie ou categorie + mot-cle) : ");
+    scanf("%[^\n]", entree_utilisateur);
+
+    // Convertir l'entrée utilisateur en minuscules pour faciliter la comparaison
+    for (int i = 0; entree_utilisateur[i]; i++) {
+       entree_utilisateur[i] = tolower(entree_utilisateur[i]);
+    }
+
+    char * nom_categorie = strtok(entree_utilisateur, " ");
+    char * mot_cle = strtok(NULL, " ");
+
+    if (nom_categorie != NULL && strtok(NULL, " ") == NULL) {
+       if (mot_cle == NULL) {
+          rechercher_par_categorie(liste_categorie, nom_categorie);
+       } else {
+          rechercher_par_categorie_mot_cle(liste_categorie, nom_categorie, mot_cle);
+       }
+    } else {
+       gestion_cas_invalides();
+    }
 
 
    return 0;
