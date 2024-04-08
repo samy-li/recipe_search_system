@@ -46,5 +46,11 @@ int main(int argc, char **argv){
     }
 
 
+
+    // Liberer la memoire
+   liberer_liste_categorie(liste_categorie);
+   free(liste_categorie);
+
+
    return 0;
 }
