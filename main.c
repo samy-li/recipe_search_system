@@ -20,7 +20,7 @@ int main(int argc, char **argv){
 
    lire_categories_et_recettes(liste_categorie, argv[1]);
    trier_liste_categorie(liste_categorie);
-   afficher_structure_donnees(liste_categorie);
+   
 
     // Demander à l'utilisateur de saisir une instruction
     // Si seul le nom de la catégorie est fourni, effectuer une recherche par catégorie
