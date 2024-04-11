@@ -16,7 +16,7 @@ liste.o:liste.c liste.h
 	$(CC) -c $< $(CFLAGS)
 	
 stats.o: stats.c stats.h
-	$(CC) -c <$ $(CFLAGS)
+	$(CC) -c $< $(CFLAGS)
 tests.o: tests.c tests.h
 	$(CC) -c $< $(CFLAGS)
 
