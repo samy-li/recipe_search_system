@@ -10,12 +10,16 @@ all:link
 compile: main.o liste.o stats.o tests.o
 
 main.o: main.c
-	$(CC) -c $<
+	$(CC) -c $< $(CFLAGS)
 
 liste.o:liste.c liste.h
-	$(CC) -c $<
+	$(CC) -c $< $(CFLAGS)
+	
+stats.o: stats.c stats.h
+	$(CC) -c <$ $(CFLAGS)
 tests.o: tests.c tests.h
-	$(CC) -c $<
+	$(CC) -c $< $(CFLAGS)
+
 
 link: compile
 	$(CC) $(patsubst %.c, %.o, $(SOURCES)) -o $(EXEC)
