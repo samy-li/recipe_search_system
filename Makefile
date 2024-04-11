@@ -18,6 +18,6 @@ tests.o: tests.c tests.h
 	$(CC) -c $<
 
 link: compile
-	$(CC) $(SOURCES.c:o) -o $(EXEC)
+	$(CC) $(patsubst %.c, %.o, $(SOURCES)) -o $(EXEC)
 clean:
 	rm -f $(EXEC) *.o
