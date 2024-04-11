@@ -313,3 +313,51 @@ void rechercher_par_categorie(Liste_categorie * liste, char * categorie_recherch
    // Si la categorie n'est pas trouvee, afficher un message
    printf("Cette categorie n'existe pas\n");
 }
+
+void rechercher_par_categorie_mot_cle(Liste_categorie * liste, char * categorie, char * mot_cle) {
+
+   // Convertir la categorie et le mot-cle saisis en minuscules pour rendre la recherche insensible a la casse
+   for (int i = 0; categorie[i] != '\0'; i++) {
+      categorie[i] = tolower(categorie[i]);
+   }
+   for (int i = 0; mot_cle[i] != '\0'; i++) {
+      mot_cle[i] = tolower(mot_cle[i]);
+   }
+   // Parcourir la liste des categories pour trouver la correspondance
+   struct Categorie * current_cat = liste -> categorie_head;
+   int found = 0;
+   while (current_cat != NULL) {
+      // Comparer les noms de categories (en minuscules) pour trouver la correspondance
+      if (strcmp(categorie, current_cat -> nom_categorie) == 0) {
+         found = 1;
+         printf("Recettes dans la categorie '%s' contenant le mot-cle '%s':\n", current_cat -> nom_categorie, mot_cle);
+         // Afficher les recettes de cette categorie contenant le mot-cle
+         struct Recette * current_recette = current_cat -> liste_recette;
+         int recette_trouvee = 0;
+         while (current_recette != NULL) {
+            // Convertir le nom de la recette en minuscules pour rendre la recherche insensible a la casse
+            char nom_recette_lower[50];
+            strcpy(nom_recette_lower, current_recette -> nom_recette);
+            for (int i = 0; nom_recette_lower[i] != '\0'; i++) {
+               nom_recette_lower[i] = tolower(nom_recette_lower[i]);
+            }
+            // Verifier si le mot-cle est present dans le nom de la recette
+            if (strstr(nom_recette_lower, mot_cle) != NULL) {
+               printf("- %s\n", current_recette -> nom_recette);
+               recette_trouvee = 1;
+            }
+            current_recette = current_recette -> recette_suivante;
+         }
+         // Si aucune recette correspond au mot-cle
+         if (!recette_trouvee) {
+            printf("Aucune recette ne correspond au mot-cle '%s' dans la categorie '%s'.\n", mot_cle, categorie);
+         }
+         break;
+      }
+      current_cat = current_cat -> categorie_suivante;
+   }
+
+   if (!found) {
+      printf("La categorie '%s' n'existe pas.\n", categorie);
+   }
+}
