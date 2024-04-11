@@ -42,7 +42,7 @@ int main(int argc, char **argv){
           rechercher_par_categorie_mot_cle(liste_categorie, nom_categorie, mot_cle);
        }
     } else {
-       gestion_cas_invalides();
+       printf("Instruction invalide. Veuillez saisir une instruction valide.\n");
     }
 
 
