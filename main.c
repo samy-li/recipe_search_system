@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
+#include <string.h>
 #include "liste.h"
 #include "stats.h"
 #include "tests.h"
-#include <ctype.h>
+
 
 
 int main(int argc, char **argv){
@@ -28,14 +30,14 @@ int main(int argc, char **argv){
     scanf("%[^\n]", entree_utilisateur);
 
     // Convertir l'entrée utilisateur en minuscules pour faciliter la comparaison
-    for (int i = 0; entree_utilisateur[i]; i++) {
+   for (int i = 0; entree_utilisateur[i]; i++) {
        entree_utilisateur[i] = tolower(entree_utilisateur[i]);
-    }
+   }
 
-    char * nom_categorie = strtok(entree_utilisateur, " ");
-    char * mot_cle = strtok(NULL, " ");
+   char *nom_categorie = strtok(entree_utilisateur, " ");
+   char *mot_cle = strtok(NULL, " ");
 
-    if (nom_categorie != NULL && strtok(NULL, " ") == NULL) {
+   if (nom_categorie != NULL && strtok(NULL, " ") == NULL) {
        if (mot_cle == NULL) {
           rechercher_par_categorie(liste_categorie, nom_categorie);
        } else {
