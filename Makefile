@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Werror -Wextra -std=c11
-SOURCES = main.c liste.c stats.c tests.c
+SOURCES = main.c liste.c stats.c
 EXEC = main
 TEST_EXE = test 
 
