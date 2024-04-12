@@ -18,7 +18,7 @@ liste.o:liste.c liste.h
 stats.o: stats.c stats.h
 	$(CC) -c $< $(CFLAGS)
 $(TEST_EXE): tests.c
-	$(CC) -o $<  tests.c $(CFLAGS)
+	$(CC) -o $(TEST_EXE)  tests.c $(CFLAGS)
 
 
 link: compile
