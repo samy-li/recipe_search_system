@@ -2,12 +2,12 @@ CC = gcc
 CFLAGS = -Wall -Werror -Wextra -std=c11
 SOURCES = main.c liste.c stats.c tests.c
 EXEC = main
-
+TEST_EXE = test 
 
 
 all:link
 
-compile: main.o liste.o stats.o tests.o
+compile: main.o liste.o stats.o
 
 main.o: main.c
 	$(CC) -c $< $(CFLAGS)
@@ -17,11 +17,11 @@ liste.o:liste.c liste.h
 	
 stats.o: stats.c stats.h
 	$(CC) -c $< $(CFLAGS)
-tests.o: tests.c tests.h
-	$(CC) -c $< $(CFLAGS)
+$(TEST_EXE): tests.c
+	$(CC) -o $<  tests.c $(CFLAGS)
 
 
 link: compile
 	$(CC) $(patsubst %.c, %.o, $(SOURCES)) -o $(EXEC)
 clean:
-	rm -f $(EXEC) *.o
+	rm -f $(EXEC) $(TEST_EXE) *.out  *.o
