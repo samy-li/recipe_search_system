@@ -111,6 +111,15 @@ void mergeSort_recettes(struct Recette ** recettes, int debut, int fin);
 void afficher_structure_donnees(Liste_categorie *liste);
 
 
+/**
+ * Recherche des recettes par categorie.
+ * 
+ * Cette fonction recherche et affiche toutes les recettes appartenant a la categorie
+ * spécifiée dans la liste de catégories.
+ * 
+ * @param liste Pointeur vers la liste de categories dans laquelle effectuer la recherche.
+ * @param categorie_recherchee Le nom de la catégorie a rechercher.
+ */
 void rechercher_par_categorie(Liste_categorie *liste,char *categorie_recherchee);
 
 
