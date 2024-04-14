@@ -92,6 +92,15 @@ void ajouter_recette_a_categorie(Liste_categorie *liste, char *nom_categorie, ch
  */
 void afficher_contenu_liste(Liste_categorie *liste);
 
+
+/**
+ * Trie la liste de categories par ordre alphabetique.
+ * 
+ * Cette fonction trie la liste de categories par ordre alphabetique en fonction
+ * des noms des categories.
+ * 
+ * @param liste Pointeur vers la liste de categories a trier.
+ */
 void trier_liste_categorie(Liste_categorie *liste);
 
 void merge_recettes(struct Recette **recettes, int debut, int milieu, int fin);
