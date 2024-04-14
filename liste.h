@@ -82,6 +82,14 @@ void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat);
  */
 void ajouter_recette_a_categorie(Liste_categorie *liste, char *nom_categorie, char *nom_recette);
 
+
+/**
+ * Affiche le contenu de la liste de catgories.
+ * 
+ * Cette fonction affiche le contenu de la liste de categories
+ * 
+ * @param liste Pointeur vers la liste de categories a afficher.
+ */
 void afficher_contenu_liste(Liste_categorie *liste);
 
 void trier_liste_categorie(Liste_categorie *liste);
