@@ -69,6 +69,17 @@ void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier
 void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat);
 
 
+
+/**
+ * Ajoute une recette à une categorie dans une liste de categories.
+ * 
+ * Cette fonction ajoute le nom de la recette specifiee à la categorie ayant le nom
+ * donne dans la liste de categories. Si la categorie n'existe pas, elle sera creee.
+ * 
+ * @param liste Pointeur vers la liste de categories.
+ * @param nom_categorie Le nom de la categorie à laquelle la recette sera ajoutee.
+ * @param nom_recette Le nom de la recette à ajouter.
+ */
 void ajouter_recette_a_categorie(Liste_categorie *liste, char *nom_categorie, char *nom_recette);
 
 void afficher_contenu_liste(Liste_categorie *liste);
