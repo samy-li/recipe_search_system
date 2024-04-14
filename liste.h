@@ -123,6 +123,16 @@ void afficher_structure_donnees(Liste_categorie *liste);
 void rechercher_par_categorie(Liste_categorie *liste,char *categorie_recherchee);
 
 
+/**
+ * Recherche des recettes par categorie et mot-cle.
+ * 
+ * Cette fonction recherche et affiche toutes les recettes appartenant a la categorie
+ * specifiee qui contiennent le mot-cle specifie dans la liste de categories.
+ * 
+ * @param liste_categorie Pointeur vers la liste de categories dans laquelle effectuer la recherche.
+ * @param nom_categorie Le nom de la categorie dans laquelle effectuer la recherche.
+ * @param mot_cle Le mot-cle a rechercher dans les recettes de la categorie speifiee.
+ */
 void rechercher_par_categorie_mot_cle(Liste_categorie *liste_categorie,char *nom_categorie,char  *mot_cle);
 
 #endif
