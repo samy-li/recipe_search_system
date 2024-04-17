@@ -62,6 +62,7 @@ int main(int argc, char **argv){
     }
 
    if(stat_mode){
+      mettre_ajour_statistiques(&stats,nbr_ligne_fichier);
       ecrire_statistiques_fichier(argv[2],&stats);   
    }
 
