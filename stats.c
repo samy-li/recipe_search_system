@@ -25,6 +25,7 @@ void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats){
    FILE *file = fopen(nom_fichier,"w");
    if(file !=NULL){
       fprintf(file,"Le nombre de ligne du fichier d'entrée est : %d\n", stats->nbr_ligne_fichier);
+      fprintf(file,"Le nombre de catégories est : %d\n", stats->nbr_categories);
 
    }
 
