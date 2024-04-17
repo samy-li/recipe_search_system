@@ -59,7 +59,8 @@ int main(int argc, char **argv){
     }
 
    if(stat_mode){
-      mettre_ajour_statistiques(&stats,nbr_ligne_fichier);
+      int nbr_categories = calcul_nbr_categories(liste_categories);
+      mettre_ajour_statistiques(&stats,nbr_ligne_fichier, nbr_categories);
       ecrire_statistiques_fichier(argv[3],&stats);   
    }
 
