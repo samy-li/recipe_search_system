@@ -3,9 +3,18 @@
 
 
 
+void initialiser_statistiques(Statistiques *stats){
+   int nbr_ligne_fichier = 0;
+   int nbr_mot_sans_dbln = 0;
+   int nbr_mot_avec_dbln = 0;
+   char lettre_plus_freq = '?';
+   int nbr_categories = 0;
+   int nbr_recettes = 0;
+   char *cat_avec_plus_recettes = "?";
+   char *recette_plus_longue = "?";
+}
 
-
-void mettre_a_jour_statistiques(Statistiques *stats, int nbr_ligne_fichier){
+void mettre_ajour_statistiques(Statistiques *stats, int nbr_ligne_fichier){
    stats->nbr_ligne_fichier = nbr_ligne_fichier;
 
 
