@@ -28,3 +28,12 @@ void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats){
    }
 
 }
+
+int calcul_nbr_categories(Liste liste){
+   int nbr_categories; 
+   while(liste->categorie_suivante != NULL){
+      nbr_categories++;
+   }
+   return nbr_categories;
+
+}
