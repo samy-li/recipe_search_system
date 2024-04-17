@@ -1,6 +1,6 @@
 #ifndef STATS_H
 #define STATS_H
-
+#include "liste.h"
 typedef struct {
    int nbr_ligne_fichier;
    int nbr_mot_sans_dbln;

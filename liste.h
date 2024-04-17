@@ -1,5 +1,5 @@
 #ifndef LISTE_H
-#define LISTE_h
+#define LISTE_H
 
 // recette
 struct Recette {
