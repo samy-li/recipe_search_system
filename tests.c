@@ -3,6 +3,14 @@
 
 
 int main(){
+
+
+   // Declaration des fonctions de test
+   void test_ajouter_categorie();
+   void test_ajouter_recette_a_categorie();
+   void test_rechercher_par_categorie();
+   void test_rechercher_par_categorie_mot_cle();
+   void test_trier_liste_categorie();
    if (CUE_SUCCESS != CU_initialize_registry())
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
