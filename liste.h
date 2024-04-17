@@ -53,7 +53,7 @@ void merge(struct Categorie *categories[], int gauche, int milieu, int droite);
 void mergeSort(struct Categorie *categories[], int debut, int fin);
 
 
-void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier);
+void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier, int *nbr_ligne_fichier);
 
 
 /**
@@ -69,10 +69,38 @@ void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier
 void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat);
 
 
+
+/**
+ * Ajoute une recette à une categorie dans une liste de categories.
+ * 
+ * Cette fonction ajoute le nom de la recette specifiee à la categorie ayant le nom
+ * donne dans la liste de categories. Si la categorie n'existe pas, elle sera creee.
+ * 
+ * @param liste Pointeur vers la liste de categories.
+ * @param nom_categorie Le nom de la categorie à laquelle la recette sera ajoutee.
+ * @param nom_recette Le nom de la recette à ajouter.
+ */
 void ajouter_recette_a_categorie(Liste_categorie *liste, char *nom_categorie, char *nom_recette);
 
+
+/**
+ * Affiche le contenu de la liste de catgories.
+ * 
+ * Cette fonction affiche le contenu de la liste de categories
+ * 
+ * @param liste Pointeur vers la liste de categories a afficher.
+ */
 void afficher_contenu_liste(Liste_categorie *liste);
 
+
+/**
+ * Trie la liste de categories par ordre alphabetique.
+ * 
+ * Cette fonction trie la liste de categories par ordre alphabetique en fonction
+ * des noms des categories.
+ * 
+ * @param liste Pointeur vers la liste de categories a trier.
+ */
 void trier_liste_categorie(Liste_categorie *liste);
 
 void merge_recettes(struct Recette **recettes, int debut, int milieu, int fin);
@@ -83,9 +111,28 @@ void mergeSort_recettes(struct Recette ** recettes, int debut, int fin);
 void afficher_structure_donnees(Liste_categorie *liste);
 
 
+/**
+ * Recherche des recettes par categorie.
+ * 
+ * Cette fonction recherche et affiche toutes les recettes appartenant a la categorie
+ * spécifiée dans la liste de catégories.
+ * 
+ * @param liste Pointeur vers la liste de categories dans laquelle effectuer la recherche.
+ * @param categorie_recherchee Le nom de la catégorie a rechercher.
+ */
 void rechercher_par_categorie(Liste_categorie *liste,char *categorie_recherchee);
 
 
+/**
+ * Recherche des recettes par categorie et mot-cle.
+ * 
+ * Cette fonction recherche et affiche toutes les recettes appartenant a la categorie
+ * specifiee qui contiennent le mot-cle specifie dans la liste de categories.
+ * 
+ * @param liste_categorie Pointeur vers la liste de categories dans laquelle effectuer la recherche.
+ * @param nom_categorie Le nom de la categorie dans laquelle effectuer la recherche.
+ * @param mot_cle Le mot-cle a rechercher dans les recettes de la categorie speifiee.
+ */
 void rechercher_par_categorie_mot_cle(Liste_categorie *liste_categorie,char *nom_categorie,char  *mot_cle);
 
 #endif

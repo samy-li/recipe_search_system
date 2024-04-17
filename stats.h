@@ -1,0 +1,36 @@
+#ifndef STATS_H
+#define STATS_H
+
+typedef struct {
+   int nbr_ligne_fichier;
+   int nbr_mot_sans_dbln;
+   int nbr_mot_avec_dbln;
+   char lettre_plus_freq;
+   int nbr_categories;
+   int nbr_recettes;
+   char *cat_avec_plus_recettes;
+   char *recette_plus_longue;
+
+} Statistiques;
+
+/**
+ * Initialise la structure de statistiques avec des valeurs par défaut.
+ * @param stats Un pointeur vers une structure Statistiques à initialiser.
+ */
+void initialiser_statistiques(Statistiques *stats);
+
+
+void mettre_ajour_statistiques(Statistiques *stats, int nbr_lignes_fichier, int nbr_categories);
+
+
+/**
+ * Ecrit les statistiques dans un fichier specifie.
+ * @param nom_fichier Le nom du fichier ou écrire les statistiques.
+ * @param stats Un pointeur vers une structure Statistiques a ecrire dans le fichier.
+ */
+void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats);
+
+
+
+int calcul_nbr_categories(Liste_categorie l);
+#endif
