@@ -14,6 +14,16 @@ int main(int argc, char **argv){
       return 1;
     }
 
+   // permet de definir si le joueur veut des statistques
+   bool stat_mode = false;
+
+   if (argc == 3 && strcmp(argv[1], "-S")== 0){
+      printf("Le mode statistique est active un fichier nome %s sera genere\n", argv[2]);
+      stat_mode = true;
+   }else if(argc >= 2) {
+      printf("Usage : <%s> -S <nom_du_fichier>",argv[0]);
+      exit(-1);
+   }
 
    Liste_categorie *liste_categorie = malloc(sizeof(Liste_categorie));
    initialiser_liste_categorie(liste_categorie);
