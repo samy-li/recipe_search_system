@@ -31,4 +31,6 @@ void mettre_ajour_statistiques(Statistiques *stats, int nbr_lignes_fichier);
 void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats);
 
 
+
+int calcul_nbr_categories(Liste l);
 #endif
