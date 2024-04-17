@@ -39,3 +39,15 @@ int main(){
     
    return CU_get_error();
 }
+
+void test_ajouter_categorie() {
+   Liste_categorie liste;
+   initialiser_liste_categorie(&liste);
+
+   ajouter_categorie(&liste, "Viande");
+   ajouter_categorie(&liste, "Poisson");
+
+   CU_ASSERT_EQUAL(liste.size, 2);
+
+    liberer_liste_categorie(&liste);
+}
