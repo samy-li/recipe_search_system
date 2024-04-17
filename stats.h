@@ -23,4 +23,12 @@ void initialiser_statistiques(Statistiques *stats);
 void mettre_ajour_statistiques(Statistiques *stats, int nbr_lignes_fichier);
 
 
+/**
+ * Ecrit les statistiques dans un fichier specifie.
+ * @param nom_fichier Le nom du fichier ou écrire les statistiques.
+ * @param stats Un pointeur vers une structure Statistiques a ecrire dans le fichier.
+ */
+void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats);
+
+
 #endif
