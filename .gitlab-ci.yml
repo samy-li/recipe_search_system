@@ -20,12 +20,12 @@ stages:          # List of stages for jobs, and their order of execution
   - build
   - test
   - deploy
-
+before-script:
+    - apt-get update -qy
+    - apt-get install -y libcunit1 libcunit1-dev
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
   script:
-    - apt-get update -qy
-    - apt-get install -y libcunit1 libcunit1-dev
     - make
     - echo "Compile complete."
 
