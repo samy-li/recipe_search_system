@@ -87,18 +87,3 @@ void test_rechercher_par_categorie_mot_cle() {
 
     liberer_liste_categorie(&liste);
 }
-
-void test_trier_liste_categorie() {
-    Liste_categorie liste;
-    initialiser_liste_categorie(&liste);
-
-    ajouter_categorie(&liste, "Viande");
-    ajouter_categorie(&liste, "Poisson");
-    ajouter_categorie(&liste, "Légumes");
-
-    trier_liste_categorie(&liste);
-
-    // Vous devriez écrire les assertions correspondantes pour vérifier le bon fonctionnement de la fonction trier_liste_categorie
-
-    liberer_liste_categorie(&liste);
-}
