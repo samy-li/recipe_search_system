@@ -32,5 +32,5 @@ void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats);
 
 
 
-int calcul_nbr_categories(Liste l);
+int calcul_nbr_categories(Liste_categorie l);
 #endif
