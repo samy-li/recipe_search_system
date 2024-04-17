@@ -11,6 +11,12 @@ int main(){
    void test_rechercher_par_categorie();
    void test_rechercher_par_categorie_mot_cle();
    void test_trier_liste_categorie();
+
+
+   // Fonction d'initialisation du suite de tests
+   int initialiser_suite(void) {
+       return 0;
+   }
    if (CUE_SUCCESS != CU_initialize_registry())
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
