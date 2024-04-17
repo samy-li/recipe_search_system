@@ -17,11 +17,12 @@ int main(int argc, char **argv){
 
    // permet de definir si le joueur veut des statistques
    bool stat_mode = false;
+   Statistiques stats;
+   int nbr_ligne_fichier;
 
    if (argc == 3 && strcmp(argv[1], "-S")== 0){
       printf("Le mode statistique est active un fichier nome %s sera genere\n", argv[2]);
       stat_mode = true;
-      Statistiques stats;
       initialiser_statistiques(&stats);
    }else if(argc >= 2) {
       printf("Usage : <%s> -S <nom_du_fichier>",argv[0]);
@@ -31,7 +32,7 @@ int main(int argc, char **argv){
    Liste_categorie *liste_categorie = malloc(sizeof(Liste_categorie));
    initialiser_liste_categorie(liste_categorie);
 
-   lire_categories_et_recettes(liste_categorie, argv[1]);
+   lire_categories_et_recettes(liste_categorie, argv[1],&nbr_ligne_fichier);
    trier_liste_categorie(liste_categorie);
    
 
@@ -61,7 +62,7 @@ int main(int argc, char **argv){
     }
 
    if(stat_mode){
-      ecire_statistiques_fichier(argv[2],stats);   
+      ecrire_statistiques_fichier(argv[2],&stats);   
    }
 
     // Liberer la memoire
