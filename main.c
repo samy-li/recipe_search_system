@@ -21,6 +21,7 @@ int main(int argc, char **argv){
       printf("Le mode statistique est active un fichier nome %s sera genere\n", argv[2]);
       stat_mode = true;
       Statistiques stats;
+      initialiser_statistiques(&stats);
    }else if(argc >= 2) {
       printf("Usage : <%s> -S <nom_du_fichier>",argv[0]);
       exit(-1);
