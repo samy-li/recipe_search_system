@@ -17,6 +17,10 @@ int main(){
    int initialiser_suite(void) {
        return 0;
    }
+
+   int nettoyer_suite(void) {
+      return 0;
+   }
    if (CUE_SUCCESS != CU_initialize_registry())
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
