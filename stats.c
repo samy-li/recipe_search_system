@@ -14,8 +14,9 @@ void initialiser_statistiques(Statistiques *stats){
    stats->recette_plus_longue = "?";
 }
 
-void mettre_ajour_statistiques(Statistiques *stats, int nbr_ligne_fichier){
+void mettre_ajour_statistiques(Statistiques *stats, int nbr_ligne_fichier, int nbr_categories){
    stats->nbr_ligne_fichier = nbr_ligne_fichier;
+   stats->nbr_categories = nbr_categories;
 
 
 }
