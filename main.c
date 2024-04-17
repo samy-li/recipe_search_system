@@ -21,8 +21,8 @@ int main(int argc, char **argv){
       printf("Le mode statistique est active un fichier nomme %s sera genere\n", argv[3]);
       stat_mode = true;
       initialiser_statistiques(&stats);
-   }else if(argc > 4 || argc < 2 ) {
-      printf("Usage : <%s> <nom_fichier_banque> -S <nom_du_fichier_statistiques> ",argv[0]);
+   }else if(argc > 4 || argc < 2 || argc == 3) {
+      printf("Usage : <%s> <nom_fichier_banque> -S <nom_du_fichier_statistiques> \n",argv[0]);
       exit(-1);
    }
 
