@@ -32,9 +32,10 @@ void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats){
 }
 
 int calcul_nbr_categories(Liste_categorie liste){
-   int nbr_categories; 
-   while(liste->categorie_suivante != NULL){
+   int nbr_categories = 0; 
+   while(liste.categorie_head != NULL){
       nbr_categories++;
+      liste.categorie_head = liste.categorie_head->categorie_suivante;
    }
    return nbr_categories;
 
