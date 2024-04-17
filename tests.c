@@ -2,7 +2,7 @@
 #include "liste.h"
 
 
-int main(){
+
 
 
    // Declaration des fonctions de test
@@ -21,6 +21,15 @@ int main(){
    int nettoyer_suite(void) {
       return 0;
    }
+
+int main(){
+   CU_pSuite suite = CU_add_suite("Tests pour liste.c", initialiser_suite, nettoyer_suite);
+   // Ajout des tests à la suite
+   CU_add_test(suite, "test_ajouter_categorie", test_ajouter_categorie);
+   CU_add_test(suite, "test_ajouter_recette_a_categorie", test_ajouter_recette_a_categorie);
+   CU_add_test(suite, "test_rechercher_par_categorie", test_rechercher_par_categorie);
+   CU_add_test(suite, "test_rechercher_par_categorie_mot_cle", test_rechercher_par_categorie_mot_cle);
+   CU_add_test(suite, "test_trier_liste_categorie", test_trier_liste_categorie);
    if (CUE_SUCCESS != CU_initialize_registry())
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
