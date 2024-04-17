@@ -13,6 +13,11 @@ typedef struct {
 
 } Statistiques;
 
+/**
+ * Initialise la structure de statistiques avec des valeurs par défaut.
+ * @param stats Un pointeur vers une structure Statistiques à initialiser.
+ */
+void initialiser_statistiques(Statistiques *stats);
 
 
 
