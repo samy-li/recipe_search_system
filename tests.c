@@ -87,3 +87,17 @@ void test_rechercher_par_categorie_mot_cle() {
 
     liberer_liste_categorie(&liste);
 }
+
+void test_trier_liste_categorie() {
+    Liste_categorie liste;
+    initialiser_liste_categorie(&liste);
+
+    ajouter_categorie(&liste, "Viande");
+    ajouter_categorie(&liste, "Poisson");
+    ajouter_categorie(&liste, "Legumes");
+
+    trier_liste_categorie(&liste);
+
+
+    liberer_liste_categorie(&liste);
+}
