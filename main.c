@@ -5,6 +5,7 @@
 #include "liste.h"
 #include "stats.h"
 #include "tests.h"
+#include <stdbool.h>
 
 
 
@@ -59,7 +60,9 @@ int main(int argc, char **argv){
        printf("Instruction invalide. Veuillez saisir une instruction valide.\n");
     }
 
-
+   if(stat_mode){
+      ecire_statistiques_fichier(argv[2],stats);   
+   }
 
     // Liberer la memoire
    liberer_liste_categorie(liste_categorie);
