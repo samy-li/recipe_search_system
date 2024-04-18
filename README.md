@@ -11,3 +11,18 @@ Le logiciel  permet rechercher des recettes dans une banque de données de recet
 
 
 
+## Compilation
+
+1. Assurez-vous d'avoir installé GCC (GNU Compiler Collection) sur votre système.
+
+2. Naviguez vers le répertoire où vous avez cloné le dépôt du projet.
+
+3. Utilisez le Makefile fourni pour compiler le programme en exécutant la commande suivante :
+  ``make``
+
+
+
+
+
+
+
