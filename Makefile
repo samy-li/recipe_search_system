@@ -17,8 +17,8 @@ liste.o:liste.c liste.h
 	
 stats.o: stats.c stats.h
 	$(CC) -c $< $(CFLAGS)
-$(TEST_EXE): tests.c
-	$(CC) -o $(TEST_EXE)  tests.c $(CFLAGS) -lcunit
+$(TEST_EXE): tests.c liste.c
+	$(CC) -o $(TEST_EXE)  $^ $(CFLAGS) -lcunit
 
 
 link: compile
