@@ -1,8 +1,8 @@
 # Description
 
-Le logiciel  permet rechercher des recettes dans une banque de données de recettes. Il offre une interface en ligne de commande où les utilisateurs peuvent saisir des instructions de recherche pour trouver des recettes en fonction de catégories spécifiques ou de mots-clés. De plus, il permet de générer des statistiques sur les recherches effectuées.
+Le logiciel  permet rechercher des recettes dans une banque de données de recettes. Il offre une interface en ligne de commande où les utilisateurs peuvent saisir des instructions de recherche pour trouver des recettes en fonction de catégories spécifiques ou de mots-clés. De plus, il permet aussi  de générer des statistiques sur les recherches effectuées et les fichiers utilisés.
 
-## Installation 
+## Clonage du dépot
 
 1. Assurez-vous d'avoir installé Git sur votre système. Si ce n'est pas déjà fait, vous pouvez le faire en utilisant la commande suivante sur Linux : ``sudo apt-get install git``
 
@@ -43,6 +43,13 @@ Une fois le programme lancé, vous pouvez saisir des instructions de recherche �
 - Recherche par catégorie et mot-clé : Entrez le nom de la catégorie suivi du mot-clé, séparés par un ou plusieurs espaces. Le programme affichera les recettes dans cette catégorie contenant le mot-clé.
 
 Le programme est insensible à la casse pour toutes les recherches.
+
+## Equipe
+membre de l'équipe:
+   -Grade: chef d'équipe
+   -Nom et prénom: Limani Samy
+   -Email: limani.samy@courrier.uqam.ca
+   -Code permanent: LIMS85270101
 
 
 
