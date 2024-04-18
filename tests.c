@@ -44,12 +44,14 @@ void test_ajouter_categorie() {
    Liste_categorie liste;
    initialiser_liste_categorie(&liste);
 
-   ajouter_categorie(&liste, "Viande");
-   ajouter_categorie(&liste, "Poisson");
+   ajouter_categorie(&liste, "viande");
+   ajouter_categorie(&liste, "poisson");
 
    CU_ASSERT_EQUAL(liste.size, 2);
-
-    liberer_liste_categorie(&liste);
+   
+   CU_ASSERT_STRING_EQUAL(liste.categorie_head->nom_categorie, "viande");
+   CU_ASSERT_STRING_EQUAL(liste.categorie_head->categorie_suivante->nom_categorie, "poisson");
+   liberer_liste_categorie(&liste);
 }
 
 void test_ajouter_recette_a_categorie() {
