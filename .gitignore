@@ -1,1 +1,8 @@
 *.swp
+*swo
+*swn
+valgrind.log
+*.html
+*.o
+*.a
+*.out
