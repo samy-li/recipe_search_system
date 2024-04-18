@@ -28,9 +28,21 @@ Cela va compiler le programme et générer un exécutable nommé `main`.
 ## Utilisation du programme
 
 Une fois que vous avez compilé le programme, vous pouvez l'exécuter en utilisant la commande suivante :
+
   ``./main <nom_fichier_banque_de_recettes.txt``
+
 Vous pouvez aussi exécuter le programme en activant les statistiques en spécifiant l'option `-S`, un fichier sera généré pour les contenir en utilisant de la commande suivant:
+
    ``./main <nom_fichier_banque_de_recettes.txt -S <fichier_sortie_statitiques.txt`` 
+
+## Instructions de recherche
+
+Une fois le programme lancé, vous pouvez saisir des instructions de recherche à la console. Le programme prend en charge deux types de recherche :
+
+- Recherche par catégorie : Entrez simplement le nom de la catégorie pour afficher les recettes dans cette catégorie.
+- Recherche par catégorie et mot-clé : Entrez le nom de la catégorie suivi du mot-clé, séparés par un ou plusieurs espaces. Le programme affichera les recettes dans cette catégorie contenant le mot-clé.
+
+Le programme est insensible à la casse pour toutes les recherches.
 
 
 
