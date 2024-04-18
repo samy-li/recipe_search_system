@@ -53,6 +53,14 @@ void merge(struct Categorie *categories[], int gauche, int milieu, int droite);
 void mergeSort(struct Categorie *categories[], int debut, int fin);
 
 
+
+/**
+ * Lit les categories et les recettes a partir d'un fichier et les stocke dans une liste de categories.
+ * 
+ * @param liste Un pointeur vers la liste de categories.
+ * @param nom_fichier Le nom du fichier contenant les categories et les recettes.
+ * @param nbr_ligne_fichier Un pointeur vers une variable pour stocker le nombre de lignes dans le fichier.
+ */
 void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier, int *nbr_ligne_fichier);
 
 
