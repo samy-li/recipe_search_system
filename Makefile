@@ -23,5 +23,9 @@ $(TEST_EXE): tests.c liste.c
 
 link: compile
 	$(CC) $(patsubst %.c, %.o, $(SOURCES)) -o $(EXEC)
+
+html:README.md
+	pandoc -o README.html $<
+
 clean:
 	rm -f $(EXEC) $(TEST_EXE) *.out  *.o
