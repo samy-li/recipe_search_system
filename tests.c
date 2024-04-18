@@ -1,9 +1,37 @@
-#include <CUnit/Basic.h>
+#include "CUnit/Basic.h"
 #include "liste.h"
+#include <stdio.h>
 
+
+
+
+
+   // Declaration des fonctions de test
+   void test_ajouter_categorie();
+   void test_ajouter_recette_a_categorie();
+   void test_rechercher_par_categorie();
+   void test_rechercher_par_categorie_mot_cle();
+   void test_trier_liste_categorie();
+
+
+   // Fonction d'initialisation du suite de tests
+   int initialiser_suite(void) {
+       return 0;
+   }
+
+   int nettoyer_suite(void) {
+      return 0;
+   }
 
 int main(){
-   if (CUE_SUCCESS != CU_initialize_registry())
+   CU_pSuite suite = CU_add_suite("Tests pour liste.c", initialiser_suite, nettoyer_suite);
+   // Ajout des tests à la suite
+   CU_add_test(suite, "test_ajouter_categorie", test_ajouter_categorie);
+   CU_add_test(suite, "test_ajouter_recette_a_categorie", test_ajouter_recette_a_categorie);
+   CU_add_test(suite, "test_rechercher_par_categorie", test_rechercher_par_categorie);
+   CU_add_test(suite, "test_rechercher_par_categorie_mot_cle", test_rechercher_par_categorie_mot_cle);
+   CU_add_test(suite, "test_trier_liste_categorie", test_trier_liste_categorie);
+   CU_initialize_registry();
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
    CU_basic_run_tests();
@@ -11,4 +39,68 @@ int main(){
    CU_cleanup_registry();
     
    return CU_get_error();
+}
+
+void test_ajouter_categorie() {
+   Liste_categorie liste;
+   initialiser_liste_categorie(&liste);
+
+   ajouter_categorie(&liste, "viande");
+   ajouter_categorie(&liste, "poisson");
+
+   CU_ASSERT_EQUAL(liste.size, 2);
+   
+   CU_ASSERT_STRING_EQUAL(liste.categorie_head->nom_categorie, "viande");
+   CU_ASSERT_STRING_EQUAL(liste.categorie_head->categorie_suivante->nom_categorie, "poisson");
+   liberer_liste_categorie(&liste);
+}
+
+void test_ajouter_recette_a_categorie() {
+   Liste_categorie liste;
+   initialiser_liste_categorie(&liste);
+
+   ajouter_categorie(&liste, "Viande");
+   ajouter_recette_a_categorie(&liste, "Viande", "Boeuf Bourguignon");
+   ajouter_recette_a_categorie(&liste, "Viande", "Poulet au curry");
+
+   CU_ASSERT_EQUAL(liste.categorie_head->liste_recette->nom_recette, "Boeuf Bourguignon");
+   CU_ASSERT_EQUAL(liste.categorie_head->liste_recette->recette_suivante->nom_recette, "Poulet au curry");
+
+   liberer_liste_categorie(&liste);
+}
+
+void test_rechercher_par_categorie() {
+    Liste_categorie liste;
+    initialiser_liste_categorie(&liste);
+
+    ajouter_categorie(&liste, "Viande");
+    ajouter_recette_a_categorie(&liste, "Viande", "Boeuf Bourguignon");
+    ajouter_recette_a_categorie(&liste, "Viande", "Poulet au curry");
+
+    liberer_liste_categorie(&liste);
+}
+
+void test_rechercher_par_categorie_mot_cle() {
+    Liste_categorie liste;
+    initialiser_liste_categorie(&liste);
+
+    ajouter_categorie(&liste, "Viande");
+    ajouter_recette_a_categorie(&liste, "Viande", "Boeuf Bourguignon");
+    ajouter_recette_a_categorie(&liste, "Viande", "Poulet au curry");
+
+    liberer_liste_categorie(&liste);
+}
+
+void test_trier_liste_categorie() {
+    Liste_categorie liste;
+    initialiser_liste_categorie(&liste);
+
+    ajouter_categorie(&liste, "Viande");
+    ajouter_categorie(&liste, "Poisson");
+    ajouter_categorie(&liste, "Legumes");
+
+    trier_liste_categorie(&liste);
+
+
+    liberer_liste_categorie(&liste);
 }
