@@ -44,6 +44,13 @@ Une fois le programme lancé, vous pouvez saisir des instructions de recherche �
 
 Le programme est insensible à la casse pour toutes les recherches.
 
+## Equipe
+membre de l'équipe:
+   -Grade: chef d'équipe
+   -Nom et prénom: Limani Samy
+   -Email: limani.samy@courrier.uqam.ca
+   -Code permanent: LIMS85270101
+
 
 
 
