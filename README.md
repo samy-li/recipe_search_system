@@ -19,6 +19,20 @@ Le logiciel  permet rechercher des recettes dans une banque de données de recet
 
 3. Utilisez le Makefile fourni pour compiler le programme en exécutant la commande suivante :
   ``make``
+  ou vous pouvez le compiler manuellement à l'aide la commande:
+  ``gcc main.c liste.c stats.c -o main``
+
+
+Cela va compiler le programme et générer un exécutable nommé `main`.
+
+## Utilisation du programme
+
+Une fois que vous avez compilé le programme, vous pouvez l'exécuter en utilisant la commande suivante :
+  ``./main <nom_fichier_banque_de_recettes.txt``
+Vous pouvez aussi exécuter le programme en activant les statistiques en spécifiant l'option `-S`, un fichier sera généré pour les contenir en utilisant de la commande suivant:
+   ``./main <nom_fichier_banque_de_recettes.txt -S <fichier_sortie_statitiques.txt`` 
+
+
 
 
 
