@@ -6,3 +6,4 @@ valgrind.log
 *.o
 *.a
 *.out
+*.txt
