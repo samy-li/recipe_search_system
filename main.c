@@ -14,6 +14,7 @@ int main(int argc, char **argv){
    // permet de definir si le joueur veut des statistques
    bool stat_mode = false;
    Statistiques stats;
+   int nbr_recettes;
    int nbr_ligne_fichier;
 
    if (argc == 4 && strcmp(argv[2], "-S")== 0){
@@ -28,7 +29,7 @@ int main(int argc, char **argv){
    Liste_categorie *liste_categorie = malloc(sizeof(Liste_categorie));
    initialiser_liste_categorie(liste_categorie);
 
-   lire_categories_et_recettes(liste_categorie, argv[1],&nbr_ligne_fichier);
+   lire_categories_et_recettes(liste_categorie, argv[1],&nbr_ligne_fichier, &nbr_recettes);
    trier_liste_categorie(liste_categorie);
    
 
