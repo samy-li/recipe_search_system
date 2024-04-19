@@ -165,6 +165,11 @@ void merge_recettes(struct Recette **recettes, int debut, int milieu, int fin);
 void mergeSort_recettes(struct Recette ** recettes, int debut, int fin);
 
 
+/**
+ * Affiche la structure de données contenant les catégories et les recettes.
+ * 
+ * @param liste Un pointeur vers la liste de catégories.
+ */
 void afficher_structure_donnees(Liste_categorie *liste);
 
 
