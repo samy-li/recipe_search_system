@@ -81,14 +81,13 @@ void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier
       int inside_brackets = 0; // Permet de verifier si nous somme a l'interieur des crochets
       char *nom_categorie = NULL;
       char *recette = token;
+      (*nbr_recettes)++;
 
       while (token != NULL) {
          if (inside_brackets) {
             nom_categorie = token;
             ajouter_categorie(liste, nom_categorie);
             ajouter_recette_a_categorie(liste, nom_categorie, recette);
-         }else{
-            (*nbr_recettes)++;
          }
 
          inside_brackets = !inside_brackets; // Inverser et remettre a 0 lorsqu'on sort des crochets
