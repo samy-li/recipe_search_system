@@ -134,6 +134,20 @@ void afficher_contenu_liste(Liste_categorie *liste);
  */
 void trier_liste_categorie(Liste_categorie *liste);
 
+
+/**
+ * Fusionne deux sous-tableaux triés de pointeurs vers des recettes en un seul tableau trié.
+ *
+ * Fonction inspiré de ces sources:
+ * https://www.geeksforgeeks.org/merge-sort-for-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/merge-sort-on-a-singly-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/c-program-for-merge-sort-for-linked-lists/
+ * 
+ * @param recettes Un tableau de pointeurs vers les recettes.
+ * @param debut Indice du début du premier sous-tableau.
+ * @param milieu Indice de la fin du premier sous-tableau et du début du second sous-tableau.
+ * @param fin Indice de la fin du second sous-tableau.
+ */
 void merge_recettes(struct Recette **recettes, int debut, int milieu, int fin);
 
 void mergeSort_recettes(struct Recette ** recettes, int debut, int fin);
