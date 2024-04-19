@@ -150,6 +150,18 @@ void trier_liste_categorie(Liste_categorie *liste);
  */
 void merge_recettes(struct Recette **recettes, int debut, int milieu, int fin);
 
+
+/**
+ * Trie un tableau de pointeurs vers des recettes en utilisant l'algorithme de tri fusion (merge sort).
+ * 
+ * Fonction inspiré de ces sources:
+ * https://www.geeksforgeeks.org/merge-sort-for-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/merge-sort-on-a-singly-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/c-program-for-merge-sort-for-linked-lists/ 
+ * @param recettes Un tableau de pointeurs vers les recettes.
+ * @param debut Indice du début du tableau.
+ * @param fin Indice de la fin du tableau.
+ */
 void mergeSort_recettes(struct Recette ** recettes, int debut, int fin);
 
 
