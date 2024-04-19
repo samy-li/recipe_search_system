@@ -19,7 +19,7 @@ Le logiciel  permet rechercher des recettes dans une banque de données de recet
 
 3. Utilisez le Makefile fourni pour compiler le programme en exécutant la commande suivante :
   ``make``
-  ou vous pouvez le compiler manuellement à l'aide la commande:
+  ou vous pouvez le compiler manuellement à l'aide de la commande:
   ``gcc main.c liste.c stats.c -o main``
 
 
