@@ -64,7 +64,7 @@ void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat) {
    liste_cat->size++;
 }
 
-void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier, int *nbr_ligne_fichier) {
+void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier, int *nbr_ligne_fichier, int nbr_recettes) {
    FILE *fichier = fopen(nom_fichier, "r");
    if (fichier == NULL) {
       fprintf(stderr, "Erreur lors de l'ouverture du fichier %s\n", nom_fichier);
