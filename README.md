@@ -44,6 +44,31 @@ Une fois le programme lancé, vous pouvez saisir des instructions de recherche �
 
 Le programme est insensible à la casse pour toutes les recherches.
 
+## Tests
+
+Le logiciel utilise la bibliothèque CUnit pour effectuer des tests unitaires afin de garantir le bon fonctionnement de ses fonctionnalités. Voici comment vous pouvez exécuter les tests unitaires :
+
+### Installation de CUnit
+
+Assurez-vous d'avoir CUnit installé sur votre système. Vous pouvez généralement l'installer en utilisant la commande suivante sur Linux :
+
+```bash
+sudo apt-get install libcunit1 libcunit1-dev
+
+Ensuite, Utilisez le Makefile fourni pour compiler les tests en exécutant la commande suivante :
+
+```bash 
+make test
+
+Cela va compiler les tests et générer un exécutable nommé ``test``.
+
+Ensuite, lancez l'exécutable des tests en utilisant la commande suivante :
+
+```bash
+./test
+
+Les résultats des tests seront affichés dans la console.
+
 ## Equipe
 membre de l'équipe:
    -Grade: chef d'équipe
