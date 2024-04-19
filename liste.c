@@ -64,7 +64,7 @@ void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat) {
    liste_cat->size++;
 }
 
-void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier, int *nbr_ligne_fichier, int nbr_recettes) {
+void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier, int *nbr_ligne_fichier, int *nbr_recettes) {
    FILE *fichier = fopen(nom_fichier, "r");
    if (fichier == NULL) {
       fprintf(stderr, "Erreur lors de l'ouverture du fichier %s\n", nom_fichier);
@@ -87,6 +87,8 @@ void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier
             nom_categorie = token;
             ajouter_categorie(liste, nom_categorie);
             ajouter_recette_a_categorie(liste, nom_categorie, recette);
+         }else{
+            (*nbr_recettes)++;
          }
 
          inside_brackets = !inside_brackets; // Inverser et remettre a 0 lorsqu'on sort des crochets
