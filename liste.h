@@ -48,7 +48,20 @@ void liberer_liste_categorie(Liste_categorie *liste);
 //pour le tri des categories et recettes j'ai choisi d'utiliser l'algorithme merge & sort
 
 
+/**
+ * Fusionne deux sous-tableaux triés en un seul tableau trié.
+ * Fonction inspiré de ces sources:
+ * https://www.geeksforgeeks.org/merge-sort-for-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/merge-sort-on-a-singly-linked-list/
+ * 
+ * @param categories[] Un tableau de pointeurs vers les catégories.
+ * @param gauche Indice du début du premier sous-tableau.
+ * @param milieu Indice de la fin du premier sous-tableau et du début du second sous-tableau.
+ * @param droite Indice de la fin du second sous-tableau.
+ */
 void merge(struct Categorie *categories[], int gauche, int milieu, int droite);
+
+
 
 void mergeSort(struct Categorie *categories[], int debut, int fin);
 
