@@ -20,7 +20,7 @@ typedef struct {
 void initialiser_statistiques(Statistiques *stats);
 
 
-void mettre_ajour_statistiques(Statistiques *stats, int nbr_lignes_fichier, int nbr_categories);
+void mettre_ajour_statistiques(Statistiques *stats, int nbr_lignes_fichier, int nbr_categories, int nbr_recettes);
 
 
 /**
