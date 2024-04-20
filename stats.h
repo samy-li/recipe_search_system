@@ -38,5 +38,5 @@ char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste);
 
 char *recette_la_plus_longue(Liste_categorie liste);
 
-int nbr_recette(Liste_categorie liste)
+int nbr_recette(Liste_categorie liste);
 #endif

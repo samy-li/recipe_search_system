@@ -62,7 +62,7 @@ int main(int argc, char **argv){
       char  *cat_avec_plus_recette = cat_avec_plus_grand_nbr_recette(*liste_categorie);
       char *recette_plus_longue = recette_la_plus_longue(*liste_categorie);
       int nb_recette = nbr_recette(*liste_categorie);
-      mettre_ajour_statistiques(&stats,nbr_ligne_fichier, nbr_categories, nbr_recettes, cat_avec_plus_recette, recette_plus_longue);
+      mettre_ajour_statistiques(&stats,nbr_ligne_fichier, nbr_categories, nb_recette, cat_avec_plus_recette, recette_plus_longue);
       ecrire_statistiques_fichier(argv[3],&stats);   
    }
 
