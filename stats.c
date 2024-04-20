@@ -1,7 +1,7 @@
 #include "stats.h"
 #include <stdio.h>
 #include <string.h>
-
+#include <stdlib.h>
 
 
 void initialiser_statistiques(Statistiques *stats){
@@ -94,20 +94,21 @@ char *recette_la_plus_longue(Liste_categorie liste){
    return recette;
 }
 
-int nbr_recette(Liste_categorie liste){
-   int nbr = 0;
-   struct Categorie *cat = liste.categorie_head;
-   while(cat != NULL){
-      struct Recette *recette = cat->liste_recette;
-      while(recette != NULL){
-         printf("%s\n", recette->nom_recette);
-         nbr++;
-         recette = recette->recette_suivante;
-      }
-      cat = cat->categorie_suivante;
-   
-   }
-   return nbr;
+int nbr_recette(char *nom_fichier){
+  FILE *fichier = fopen(nom_fichier, "r");
+  char c;
+  int nbr = 0;
+  if(fichier == NULL){
+    printf("Erreur lecture fichier\n");
+    exit(-1);
+  }
+  while((c=fgetc(fichier)) != EOF){
+     if(c == '\n') nbr++;
+     
+  
+  }
+  fclose(fichier);
+  return nbr;
    
 
 }
