@@ -32,7 +32,7 @@ void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats){
       fprintf(file,"Le nombre de catégories est : %d\n", stats->nbr_categories);
       fprintf(file,"Le nombre de recettes est : %d\n", stats->nbr_recettes);
       fprintf(file,"La catégorie avec le plus grand nombre de recettes est : %s\n", stats->cat_avec_plus_recettes);
-      fprintf(file,"La recetteavec le plus longue est : %s\n", stats->recette_plus_longue);
+      fprintf(file,"La recette le plus longue est : %s\n", stats->recette_plus_longue);
 
    }
 
