@@ -93,3 +93,20 @@ char *recette_la_plus_longue(Liste_categorie liste){
    }
    return recette;
 }
+
+int nbr_recette(Liste_categorie liste){
+   int nbr = 0;
+   while(liste.categorie_head != NULL){
+      while(liste.categorie_head->liste_recette != NULL){
+         nbr++;
+         liste.categorie_head->liste_recette = liste.categorie_head->liste_recette->recette_suivante;
+      }
+      liste.categorie_head = liste.categorie_head->categorie_suivante;
+   
+   }
+   return nbr;
+   
+
+}
+
+

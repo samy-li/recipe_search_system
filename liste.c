@@ -64,7 +64,7 @@ void ajouter_categorie(Liste_categorie *liste_cat, char *nom_cat) {
    liste_cat->size++;
 }
 
-void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier, int *nbr_ligne_fichier, int *nbr_recettes) {
+void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier, int *nbr_ligne_fichier) {
    FILE *fichier = fopen(nom_fichier, "r");
    if (fichier == NULL) {
       fprintf(stderr, "Erreur lors de l'ouverture du fichier %s\n", nom_fichier);
@@ -81,7 +81,7 @@ void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier
       int inside_brackets = 0; // Permet de verifier si nous somme a l'interieur des crochets
       char *nom_categorie = NULL;
       char *recette = token;
-      (*nbr_recettes)++;
+      
 
       while (token != NULL) {
          if (inside_brackets) {
