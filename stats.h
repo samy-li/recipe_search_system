@@ -20,7 +20,7 @@ typedef struct {
 void initialiser_statistiques(Statistiques *stats);
 
 
-void mettre_ajour_statistiques(Statistiques *stats, int nbr_lignes_fichier, int nbr_categories);
+void mettre_ajour_statistiques(Statistiques *stats, int nbr_lignes_fichier, int nbr_categories, int nbr_recettes, char *cat_avec_plus_recette, char *recette_la_plus_longue);
 
 
 /**
@@ -33,4 +33,10 @@ void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats);
 
 
 int calcul_nbr_categories(Liste_categorie l);
+
+char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste);
+
+char *recette_la_plus_longue(Liste_categorie liste);
+
+int nbr_recette(Liste_categorie liste);
 #endif
