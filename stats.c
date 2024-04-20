@@ -96,12 +96,15 @@ char *recette_la_plus_longue(Liste_categorie liste){
 
 int nbr_recette(Liste_categorie liste){
    int nbr = 0;
-   while(liste.categorie_head != NULL){
-      while(liste.categorie_head->liste_recette != NULL){
+   struct Categorie *cat = liste.categorie_head;
+   while(cat != NULL){
+      struct Recette *recette = cat->liste_recette;
+      while(recette != NULL){
+         printf("%s\n", recette->nom_recette);
          nbr++;
-         liste.categorie_head->liste_recette = liste.categorie_head->liste_recette->recette_suivante;
+         recette = recette->recette_suivante;
       }
-      liste.categorie_head = liste.categorie_head->categorie_suivante;
+      cat = cat->categorie_suivante;
    
    }
    return nbr;
