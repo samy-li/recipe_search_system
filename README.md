@@ -19,7 +19,7 @@ Le logiciel  permet rechercher des recettes dans une banque de données de recet
 
 3. Utilisez le Makefile fourni pour compiler le programme en exécutant la commande suivante :
   ``make``
-  ou vous pouvez le compiler manuellement à l'aide la commande:
+  ou vous pouvez le compiler manuellement à l'aide de la commande:
   ``gcc main.c liste.c stats.c -o main``
 
 
@@ -44,11 +44,36 @@ Une fois le programme lancé, vous pouvez saisir des instructions de recherche �
 
 Le programme est insensible à la casse pour toutes les recherches.
 
+## Tests
+
+Le logiciel utilise la bibliothèque CUnit pour effectuer des tests unitaires afin de garantir le bon fonctionnement de ses fonctionnalités. Voici comment vous pouvez exécuter les tests unitaires :
+
+### Installation de CUnit
+
+Assurez-vous d'avoir CUnit installé sur votre système. Vous pouvez généralement l'installer en utilisant la commande suivante sur Linux :
+
+``sudo apt-get install libcunit1 libcunit1-dev``
+
+Ensuite, Utilisez le Makefile fourni pour compiler les tests en exécutant la commande suivante :
+ 
+``make test``
+
+Cela va compiler les tests et générer un exécutable nommé ``test``.
+
+Ensuite, lancez l'exécutable des tests en utilisant la commande suivante :
+
+``./test``
+
+Les résultats des tests seront affichés dans la console.
+
 ## Equipe
 membre de l'équipe:
    -Grade: chef d'équipe
+
    -Nom et prénom: Limani Samy
+
    -Email: limani.samy@courrier.uqam.ca
+   
    -Code permanent: LIMS85270101
 
 
