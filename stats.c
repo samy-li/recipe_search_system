@@ -14,10 +14,11 @@ void initialiser_statistiques(Statistiques *stats){
    stats->recette_plus_longue = "?";
 }
 
-void mettre_ajour_statistiques(Statistiques *stats, int nbr_ligne_fichier, int nbr_categories, int nbr_recettes){
+void mettre_ajour_statistiques(Statistiques *stats, int nbr_ligne_fichier, int nbr_categories, int nbr_recettes, char *cat_avec_plus_recette){
    stats->nbr_ligne_fichier = nbr_ligne_fichier;
    stats->nbr_categories = nbr_categories;
    stats->nbr_recettes = nbr_recettes;
+   stats->cat_avec_plus_recettes = cat_avec_plus_recette;
 
 
 }
@@ -28,6 +29,7 @@ void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats){
       fprintf(file,"Le nombre de lignes du fichier d'entrée est : %d\n", stats->nbr_ligne_fichier);
       fprintf(file,"Le nombre de catégories est : %d\n", stats->nbr_categories);
       fprintf(file,"Le nombre de recettes est : %d\n", stats->nbr_recettes);
+      fprintf(file,"La catégorie avec le plus grand nombre de recettes est : %s\n", stats->cat_avec_plus_recettes);
 
    }
 
@@ -42,3 +44,31 @@ int calcul_nbr_categories(Liste_categorie liste){
    return nbr_categories;
 
 }
+
+char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste){
+   int nbr_max;
+   int nbr_rec;
+   char *categorie;
+   struct Categorie *cat = liste.categorie_head;
+   while(cat->categorie_suivante != NULL){
+      nbr_rec = 0;
+      struct Recette *recette = cat->liste_recette;
+      if(recette != NULL){
+         while(recette->recette_suivante !=NULL){
+            nbr_rec++;
+            recette = recette->recette_suivante;
+         }
+      
+      if(nbr_rec > nbr_max){
+         nbr_max = nbr_rec;
+         categorie = cat->nom_categorie;
+      }
+
+      cat = cat->categorie_suivante;
+      }}
+      return categorie;
+
+}
+
+
+

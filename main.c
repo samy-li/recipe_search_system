@@ -60,7 +60,8 @@ int main(int argc, char **argv){
 
    if(stat_mode){
       int nbr_categories = calcul_nbr_categories(*liste_categorie);
-      mettre_ajour_statistiques(&stats,nbr_ligne_fichier, nbr_categories, nbr_recettes);
+      char  *cat_avec_plus_recette = cat_avec_plus_grand_nbr_recette(*liste_categorie);
+      mettre_ajour_statistiques(&stats,nbr_ligne_fichier, nbr_categories, nbr_recettes, cat_avec_plus_recette);
       ecrire_statistiques_fichier(argv[3],&stats);   
    }
 
