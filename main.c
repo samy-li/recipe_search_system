@@ -54,7 +54,7 @@ int main(int argc, char **argv){
           rechercher_par_categorie_mot_cle(liste_categorie, nom_categorie, mot_cle);
        }
     } else {
-       printf("Instruction invalide. Veuillez saisir une instruction valide.\n");
+       printf("Recherche invalide.\n");
     }
 
    if(stat_mode){
