@@ -216,4 +216,27 @@ void test_recette_la_plus_longue() {
    liberer_liste_categorie(&liste);
 }
 
+void test_ecrire_statistiques_fichier() {
+   const char *nom_fichier = "test_stats.txt";
+
+   Statistiques stats;
+   initialiser_statistiques(&stats);
+   mettre_ajour_statistiques(&stats, 10, 5, 20, "bbq", "Boeuf");
+
+   ecrire_statistiques_fichier(nom_fichier, &stats);
+
+   FILE *fichier = fopen(nom_fichier, "r");
+   if (fichier != NULL) {
+       char buffer[120];
+       fgets(buffer, sizeof(buffer), fichier);
+       // verfier si la premiere ligne est correcte
+       CU_ASSERT_STRING_EQUAL(buffer, "Le nombre de lignes du fichier d'entrée est : 10\n");
+
+        fclose(fichier);
+        remove(nom_fichier);
+    } else {
+        CU_FAIL("Impossible d'ouvrir le fichier de statistiques");
+    }
+}
+
 
