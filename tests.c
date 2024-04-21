@@ -181,3 +181,21 @@ void test_mettre_ajour_statistiques() {
    CU_ASSERT_STRING_EQUAL(stats.recette_plus_longue, "pho");
 }
 
+void test_cat_avec_plus_grand_nbr_recette() {
+   Liste_categorie liste;
+   initialiser_liste_categorie(&liste);
+
+   ajouter_categorie(&liste, "bbq");
+   ajouter_recette_a_categorie(&liste, "bbq", "Boeuf Bourguignon");
+   ajouter_recette_a_categorie(&liste, "bbq", "Steak au poivre");
+   ajouter_categorie(&liste, "poisson");
+   ajouter_recette_a_categorie(&liste, "poisson", "Saumon Grillé");
+   ajouter_categorie(&liste, "soupe");
+
+   char *categorie_max_recette = cat_avec_plus_grand_nbr_recette(liste);
+
+   CU_ASSERT_STRING_EQUAL(categorie_max_recette, "bbq");
+
+   liberer_liste_categorie(&liste);
+}
+
