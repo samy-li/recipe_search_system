@@ -32,7 +32,6 @@ int main(){
    // Ajout des tests a la suite
    CU_add_test(suite, "test_ajouter_categorie", test_ajouter_categorie);
    CU_add_test(suite, "test_ajouter_recette_a_categorie", test_ajouter_recette_a_categorie);
-   CU_add_test(suite, "test_rechercher_par_categorie", test_rechercher_par_categorie);
    CU_add_test(suite, "test_rechercher_par_categorie_mot_cle", test_rechercher_par_categorie_mot_cle);
    CU_add_test(suite, "test_trier_liste_categorie", test_trier_liste_categorie);
    CU_add_test(suite, "test_trier_liste_categorie", test_liberer_liste_categorie);
@@ -75,16 +74,7 @@ void test_ajouter_recette_a_categorie() {
    liberer_liste_categorie(&liste);
 }
 
-void test_rechercher_par_categorie() {
-    Liste_categorie liste;
-    initialiser_liste_categorie(&liste);
 
-    ajouter_categorie(&liste, "viande");
-    ajouter_recette_a_categorie(&liste, "viande", "Boeuf Bourguignon");
-    ajouter_recette_a_categorie(&liste, "Viande", "Poulet au curry");
-
-    liberer_liste_categorie(&liste);
-}
 
 void test_rechercher_par_categorie_mot_cle() {
     Liste_categorie liste;
