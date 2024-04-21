@@ -50,7 +50,7 @@ Le logiciel utilise la bibliothèque CUnit pour effectuer des tests unitaires af
 
 ### Installation de CUnit
 
-Assurez-vous d'avoir CUnit installé sur votre système. Vous pouvez généralement l'installer en utilisant la commande suivante sur Linux :
+Assurez-vous d'avoir CUnit installé sur votre système. Vous pouvez l'installer en utilisant la commande suivante sur Linux :
 
 ``sudo apt-get install libcunit1 libcunit1-dev``
 
