@@ -313,7 +313,7 @@ void rechercher_par_categorie(Liste_categorie * liste, char * categorie_recherch
    }
 
    // Si la categorie n'est pas trouvee, afficher un message
-   printf("Cette categorie n'existe pas\n");
+   printf("Categorie inexistante\n");
 }
 
 void rechercher_par_categorie_mot_cle(Liste_categorie * liste, char * categorie, char * mot_cle) {
@@ -359,6 +359,6 @@ void rechercher_par_categorie_mot_cle(Liste_categorie * liste, char * categorie,
    }
 
    if (!found) {
-      printf("Cette categorie '%s' n'existe pas.\n", categorie);
+      printf("Categorie inexistante.\n", categorie);
    }
 }
