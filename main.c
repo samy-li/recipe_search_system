@@ -14,7 +14,7 @@ int main(int argc, char **argv){
    // permet de definir si le joueur veut des statistques
    bool stat_mode = false;
    Statistiques stats;
-   int nbr_ligne_fichier;
+   int nbr_ligne_fichier = 0;
 
    if (argc == 4 && strcmp(argv[2], "-S")== 0){
       printf("Le mode statistique est active un fichier nomme %s sera genere\n", argv[3]);

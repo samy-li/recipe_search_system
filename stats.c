@@ -35,6 +35,7 @@ void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats){
       fprintf(file,"La recette le plus longue est : %s\n", stats->recette_plus_longue);
 
    }
+   fclose(file);
 
 }
 
@@ -49,11 +50,11 @@ int calcul_nbr_categories(Liste_categorie liste){
 }
 
 char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste){
-   int nbr_max;
-   int nbr_rec;
+   int nbr_max = 0;
+   int nbr_rec = 0;
    char *categorie;
    struct Categorie *cat = liste.categorie_head;
-   while(cat->categorie_suivante != NULL){
+   while(cat != NULL){
       nbr_rec = 0;
       struct Recette *recette = cat->liste_recette;
       if(recette != NULL){
@@ -76,8 +77,8 @@ char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste){
 
 char *recette_la_plus_longue(Liste_categorie liste){
    char *recette;
-   int recette_len;
-   int taille_max;
+   int recette_len = 0;
+   int taille_max = 0;
    while(liste.categorie_head != NULL){
       while(liste.categorie_head->liste_recette != NULL){
          recette_len = strlen(liste.categorie_head->liste_recette->nom_recette);
