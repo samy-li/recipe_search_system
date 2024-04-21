@@ -48,11 +48,42 @@ void liberer_liste_categorie(Liste_categorie *liste);
 //pour le tri des categories et recettes j'ai choisi d'utiliser l'algorithme merge & sort
 
 
+/**
+ * Fusionne deux sous-tableaux triés en un seul tableau trié.
+ * Fonction inspiré de ces sources:
+ * https://www.geeksforgeeks.org/merge-sort-for-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/merge-sort-on-a-singly-linked-list/
+ * 
+ * @param categories[] Un tableau de pointeurs vers les catégories.
+ * @param gauche Indice du début du premier sous-tableau.
+ * @param milieu Indice de la fin du premier sous-tableau et du début du second sous-tableau.
+ * @param droite Indice de la fin du second sous-tableau.
+ */
 void merge(struct Categorie *categories[], int gauche, int milieu, int droite);
 
+
+/**
+ * Trie un tableau de pointeurs vers des categories en utilisant l'algorithme de tri fusion (merge sort).
+ * Fonction inspiré de ces sources:
+ * https://www.geeksforgeeks.org/merge-sort-for-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/merge-sort-on-a-singly-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/c-program-for-merge-sort-for-linked-lists/
+ *
+ * @param categories[] Un tableau de pointeurs vers les catégories.
+ * @param debut Indice du début du tableau.
+ * @param fin Indice de la fin du tableau.
+ */
 void mergeSort(struct Categorie *categories[], int debut, int fin);
 
 
+
+/**
+ * Lit les categories et les recettes a partir d'un fichier et les stocke dans une liste de categories.
+ * 
+ * @param liste Un pointeur vers la liste de categories.
+ * @param nom_fichier Le nom du fichier contenant les categories et les recettes.
+ * @param nbr_ligne_fichier Un pointeur vers une variable pour stocker le nombre de lignes dans le fichier.
+ */
 void lire_categories_et_recettes(Liste_categorie *liste, const char *nom_fichier, int *nbr_ligne_fichier);
 
 
@@ -103,11 +134,42 @@ void afficher_contenu_liste(Liste_categorie *liste);
  */
 void trier_liste_categorie(Liste_categorie *liste);
 
+
+/**
+ * Fusionne deux sous-tableaux triés de pointeurs vers des recettes en un seul tableau trié.
+ *
+ * Fonction inspiré de ces sources:
+ * https://www.geeksforgeeks.org/merge-sort-for-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/merge-sort-on-a-singly-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/c-program-for-merge-sort-for-linked-lists/
+ * 
+ * @param recettes Un tableau de pointeurs vers les recettes.
+ * @param debut Indice du début du premier sous-tableau.
+ * @param milieu Indice de la fin du premier sous-tableau et du début du second sous-tableau.
+ * @param fin Indice de la fin du second sous-tableau.
+ */
 void merge_recettes(struct Recette **recettes, int debut, int milieu, int fin);
 
+
+/**
+ * Trie un tableau de pointeurs vers des recettes en utilisant l'algorithme de tri fusion (merge sort).
+ * 
+ * Fonction inspiré de ces sources:
+ * https://www.geeksforgeeks.org/merge-sort-for-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/merge-sort-on-a-singly-linked-list/
+ * https://www.prepbytes.com/blog/linked-list/c-program-for-merge-sort-for-linked-lists/ 
+ * @param recettes Un tableau de pointeurs vers les recettes.
+ * @param debut Indice du début du tableau.
+ * @param fin Indice de la fin du tableau.
+ */
 void mergeSort_recettes(struct Recette ** recettes, int debut, int fin);
 
 
+/**
+ * Affiche la structure de données contenant les catégories et les recettes.
+ * 
+ * @param liste Un pointeur vers la liste de catégories.
+ */
 void afficher_structure_donnees(Liste_categorie *liste);
 
 
