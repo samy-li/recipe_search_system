@@ -302,10 +302,9 @@ void rechercher_par_categorie(Liste_categorie * liste, char * categorie_recherch
 
       // Si la categorie correspond à celle recherchee, afficher les recettes
       if (strcmp(categorie_actuelle, categorie_recherchee) == 0) {
-         printf("Recettes dans la categorie \"%s\" :\n", categorie -> nom_categorie);
          struct Recette * recette = categorie -> liste_recette;
          while (recette != NULL) {
-            printf("- %s\n", recette -> nom_recette);
+            printf("%s\n", recette -> nom_recette);
             recette = recette -> recette_suivante;
          }
          return; // Terminer la fonction après avoir affiche les recettes
