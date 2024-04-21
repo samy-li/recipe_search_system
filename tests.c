@@ -38,7 +38,7 @@ int main(){
    CU_add_test(suite, "test_trier_liste_categorie", test_trier_liste_categorie);
    CU_add_test(suite, "test_liberer_liste_categorie", test_liberer_liste_categorie);
    CU_add_test(suite, "test_initialiser_liste_categorie", test_initialiser_liste_categorie);
-   CU_add_test(suite, "test_initialiser_statistiques", test_initialiser_statistiques());
+   CU_add_test(suite, "test_initialiser_statistiques", test_initialiser_statistiques);
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
    CU_basic_run_tests();
