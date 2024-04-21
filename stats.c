@@ -35,6 +35,7 @@ void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats){
       fprintf(file,"La recette le plus longue est : %s\n", stats->recette_plus_longue);
 
    }
+   fclose(file);
 
 }
 
