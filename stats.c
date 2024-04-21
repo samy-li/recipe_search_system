@@ -97,14 +97,14 @@ char *recette_la_plus_longue(Liste_categorie liste){
 
 int nbr_recette(char *nom_fichier){
   FILE *fichier = fopen(nom_fichier, "r");
-  char c;
+  char buffer[120];
   int nbr = 0;
   if(fichier == NULL){
     printf("Erreur lecture fichier\n");
     exit(-1);
   }
-  while((c=fgetc(fichier)) != EOF){
-     if(c == '\n') nbr++;
+  while(fgets(buffer,sizeof(buffer),fichier) != NULL){
+     nbr++;
      
   
   }
