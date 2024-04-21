@@ -41,6 +41,11 @@ int main(){
    CU_add_test(suite, "test_initialiser_liste_categorie", test_initialiser_liste_categorie);
    CU_add_test(suite, "test_initialiser_statistiques", test_initialiser_statistiques);
    CU_add_test(suite, "test_calcul_nbr_categories",test_calcul_nbr_categories);
+   CU_add_test(suite, "test_mettre_ajour_statistiques", test_mettre_ajour_statistiques);
+   CU_add_test(suite, "test_ecrire_statistiques_fichier", test_ecrire_statistiques_fichier);
+   CU_add_test(suite, "test_cat_avec_plus_grand_nbr_recette", test_cat_avec_plus_grand_nbr_recette);
+   CU_add_test(suite, "test_recette_la_plus_longue", test_recette_la_plus_longue);
+
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
    CU_basic_run_tests();
