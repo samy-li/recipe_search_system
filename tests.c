@@ -200,8 +200,9 @@ void test_cat_avec_plus_grand_nbr_recette() {
    ajouter_recette_a_categorie(&liste, "bbq", "Boeuf Bourguignon");
    ajouter_recette_a_categorie(&liste, "bbq", "Steak au poivre");
    ajouter_categorie(&liste, "poisson");
-   ajouter_recette_a_categorie(&liste, "poisson", "Saumon Grillé");
+   ajouter_recette_a_categorie(&liste, "poisson", "Saumon Grille");
    ajouter_categorie(&liste, "soupe");
+   ajouter_recette_a_categorie(&liste, "soupe", "pho");
 
    char *categorie_max_recette = cat_avec_plus_grand_nbr_recette(liste);
 
