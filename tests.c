@@ -17,6 +17,12 @@ void test_liberer_liste_categorie();
 void test_initialiser_liste_categorie();
 void test_initialiser_statistiques();
 void test_calcul_nbr_categories();
+void test_initialiser_statistiques();
+void test_calcul_nbr_categories();
+void test_mettre_ajour_statistiques();
+void test_ecrire_statistiques_fichier();
+void test_cat_avec_plus_grand_nbr_recette();
+void test_recette_la_plus_longue();
 
 
    // Fonction d'initialisation du suite de tests
