@@ -168,3 +168,16 @@ void test_calcul_nbr_categories() {
    liberer_liste_categorie(&liste);
 }
 
+void test_mettre_ajour_statistiques() {
+   Statistiques stats;
+   initialiser_statistiques(&stats);
+ 
+   mettre_ajour_statistiques(&stats, 10, 5, 20, "soupe", "pho");
+    
+   CU_ASSERT_EQUAL(stats.nbr_ligne_fichier, 10);
+   CU_ASSERT_EQUAL(stats.nbr_categories, 5);
+   CU_ASSERT_EQUAL(stats.nbr_recettes, 20);
+   CU_ASSERT_STRING_EQUAL(stats.cat_avec_plus_recettes, "soupe");
+   CU_ASSERT_STRING_EQUAL(stats.recette_plus_longue, "pho");
+}
+
