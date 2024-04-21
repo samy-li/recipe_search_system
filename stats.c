@@ -49,11 +49,11 @@ int calcul_nbr_categories(Liste_categorie liste){
 }
 
 char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste){
-   int nbr_max;
-   int nbr_rec;
+   int nbr_max = 0;
+   int nbr_rec = 0;
    char *categorie;
    struct Categorie *cat = liste.categorie_head;
-   while(cat->categorie_suivante != NULL){
+   while(cat != NULL){
       nbr_rec = 0;
       struct Recette *recette = cat->liste_recette;
       if(recette != NULL){
