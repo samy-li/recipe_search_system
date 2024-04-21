@@ -66,7 +66,7 @@ void test_ajouter_recette_a_categorie() {
 
    ajouter_categorie(&liste, "viande");
    ajouter_categorie(&liste, "poulet");
-   ajouter_recette_a_categorie(&liste, "Viande", "Boeuf Bourguignon");
+   ajouter_recette_a_categorie(&liste, "viande", "Boeuf Bourguignon");
    ajouter_recette_a_categorie(&liste, "poulet", "Poulet au curry");
 
    CU_ASSERT_EQUAL(liste.categorie_head->liste_recette->nom_recette, "Boeuf Bourguignon");
