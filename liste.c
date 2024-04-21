@@ -332,7 +332,6 @@ void rechercher_par_categorie_mot_cle(Liste_categorie * liste, char * categorie,
       // Comparer les noms de categories (en minuscules) pour trouver la correspondance
       if (strcmp(categorie, current_cat -> nom_categorie) == 0) {
          found = 1;
-         printf("Recettes dans la categorie '%s' contenant le mot-cle '%s':\n", current_cat -> nom_categorie, mot_cle);
          // Afficher les recettes de cette categorie contenant le mot-cle
          struct Recette * current_recette = current_cat -> liste_recette;
          int recette_trouvee = 0;
@@ -345,7 +344,7 @@ void rechercher_par_categorie_mot_cle(Liste_categorie * liste, char * categorie,
             }
             // Verifier si le mot-cle est present dans le nom de la recette
             if (strstr(nom_recette_lower, mot_cle) != NULL) {
-               printf("- %s\n", current_recette -> nom_recette);
+               printf("%s\n", current_recette -> nom_recette);
                recette_trouvee = 1;
             }
             current_recette = current_recette -> recette_suivante;
