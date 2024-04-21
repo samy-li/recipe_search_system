@@ -1,6 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Werror -Wextra -std=c11
 SOURCES = main.c liste.c stats.c
+TEST_SRCS = tests.c liste.c stats.c
 EXEC = main
 TEST_EXE = test 
 
@@ -17,7 +18,7 @@ liste.o:liste.c liste.h
 	
 stats.o: stats.c stats.h
 	$(CC) -c $< $(CFLAGS)
-$(TEST_EXE): tests.c liste.c
+$(TEST_EXE): $(TEST_SRCS)
 	$(CC) -o $(TEST_EXE)  $^ $(CFLAGS) -lcunit
 
 
