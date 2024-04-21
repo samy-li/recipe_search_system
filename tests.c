@@ -219,11 +219,11 @@ void test_recette_la_plus_longue() {
    ajouter_recette_a_categorie(&liste, "bbq", "Boeuf Bourguignon");
    ajouter_recette_a_categorie(&liste, "bbq", "Steak au poivre");
    ajouter_categorie(&liste, "poisson");
-   ajouter_recette_a_categorie(&liste, "poisson", "Saumon Grille à la sauce hollandaise");
+   ajouter_recette_a_categorie(&liste, "poisson", "Saumon Grille a la sauce hollandaise");
 
    char *recette_longue = recette_la_plus_longue(liste);
 
-   CU_ASSERT_STRING_EQUAL(recette_longue, "Saumon Grille à la sauce hollandaise");
+   CU_ASSERT_STRING_EQUAL(recette_longue, "Saumon Grille a la sauce hollandaise");
 
    liberer_liste_categorie(&liste);
 }
@@ -243,9 +243,10 @@ void test_ecrire_statistiques_fichier() {
        fgets(buffer, sizeof(buffer), fichier);
        // verfier si la premiere ligne est correcte
        CU_ASSERT_STRING_EQUAL(buffer, "Le nombre de lignes du fichier d'entrée est : 10\n");
-
-        fclose(fichier);
-        remove(nom_fichier);
+       
+       fclose(fichier);
+       remove(nom_fichier);
+        
     } else {
         CU_FAIL("Impossible d'ouvrir le fichier de statistiques");
     }
