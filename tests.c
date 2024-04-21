@@ -50,8 +50,8 @@ void test_ajouter_categorie() {
    Liste_categorie liste;
    initialiser_liste_categorie(&liste);
 
-   ajouter_categorie(&liste, "viande");
    ajouter_categorie(&liste, "poisson");
+   ajouter_categorie(&liste, "viande");
 
    CU_ASSERT_EQUAL(liste.size, 2);
    
