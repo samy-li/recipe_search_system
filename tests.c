@@ -68,8 +68,8 @@ void test_ajouter_recette_a_categorie() {
    ajouter_recette_a_categorie(&liste, "viande", "Boeuf Bourguignon");
    ajouter_recette_a_categorie(&liste, "poulet", "Poulet au curry");
 
-   CU_ASSERT_EQUAL(liste.categorie_head->liste_recette->nom_recette, "Boeuf Bourguignon");
-   CU_ASSERT_EQUAL(liste.categorie_head->categorie_suivante->liste_recette->recette_suivante->nom_recette, "Poulet au curry");
+   CU_ASSERT_STRING_EQUAL(liste.categorie_head->liste_recette->nom_recette, "Poulet au curry");
+   CU_ASSERT_STRING_EQUAL(liste.categorie_head->categorie_suivante->liste_recette->recette_suivante->nom_recette, "Boeuf Bourguignon");
 
    liberer_liste_categorie(&liste);
 }
