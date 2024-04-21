@@ -76,8 +76,8 @@ void test_rechercher_par_categorie() {
     Liste_categorie liste;
     initialiser_liste_categorie(&liste);
 
-    ajouter_categorie(&liste, "Viande");
-    ajouter_recette_a_categorie(&liste, "Viande", "Boeuf Bourguignon");
+    ajouter_categorie(&liste, "viande");
+    ajouter_recette_a_categorie(&liste, "viande", "Boeuf Bourguignon");
     ajouter_recette_a_categorie(&liste, "Viande", "Poulet au curry");
 
     liberer_liste_categorie(&liste);
@@ -98,11 +98,15 @@ void test_trier_liste_categorie() {
     Liste_categorie liste;
     initialiser_liste_categorie(&liste);
 
-    ajouter_categorie(&liste, "Viande");
-    ajouter_categorie(&liste, "Poisson");
-    ajouter_categorie(&liste, "Legumes");
+    ajouter_categorie(&liste, "viande");
+    ajouter_categorie(&liste, "bbq");
+    ajouter_categorie(&liste, "soupe");
 
     trier_liste_categorie(&liste);
+
+    CU_ASSERT_STRING_EQUAL(liste.categorie_head->nom_categorie, "bbq");
+    CU_ASSERT_STRING_EQUAL(liste.categorie_head->categorie_suivante->nom_categorie, "soupe");
+    CU_ASSERT_STRING_EQUAL(liste.categorie_head->categorie_suivante->categorie_suivante->nom_categorie, "viande");
 
 
     liberer_liste_categorie(&liste);
