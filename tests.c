@@ -16,6 +16,7 @@ void test_trier_liste_categorie();
 void test_liberer_liste_categorie();
 void test_initialiser_liste_categorie();
 void test_initialiser_statistiques();
+void test_calcul_nbr_categories();
 
 
    // Fonction d'initialisation du suite de tests
@@ -39,6 +40,7 @@ int main(){
    CU_add_test(suite, "test_liberer_liste_categorie", test_liberer_liste_categorie);
    CU_add_test(suite, "test_initialiser_liste_categorie", test_initialiser_liste_categorie);
    CU_add_test(suite, "test_initialiser_statistiques", test_initialiser_statistiques);
+   CU_add_test(suite, "test_calcul_nbr_categories",test_calcul_nbr_categories);
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
    CU_basic_run_tests();
@@ -137,17 +139,32 @@ void test_initialiser_liste_categorie() {
 }
 
 void test_initialiser_statistiques() {
-    Statistiques stats;
-    initialiser_statistiques(&stats);
+   Statistiques stats;
+   initialiser_statistiques(&stats);
 
 
-    CU_ASSERT_EQUAL(stats.nbr_ligne_fichier, 0);
-    CU_ASSERT_EQUAL(stats.nbr_mot_sans_dbln, 0);
-    CU_ASSERT_EQUAL(stats.nbr_mot_avec_dbln, 0);
-    CU_ASSERT_EQUAL(stats.lettre_plus_freq, '?');
-    CU_ASSERT_EQUAL(stats.nbr_categories, 0);
-    CU_ASSERT_EQUAL(stats.nbr_recettes, 0);
-    CU_ASSERT_STRING_EQUAL(stats.cat_avec_plus_recettes, "?");
-    CU_ASSERT_STRING_EQUAL(stats.recette_plus_longue, "?");
+   CU_ASSERT_EQUAL(stats.nbr_ligne_fichier, 0);
+   CU_ASSERT_EQUAL(stats.nbr_mot_sans_dbln, 0);
+   CU_ASSERT_EQUAL(stats.nbr_mot_avec_dbln, 0);
+   CU_ASSERT_EQUAL(stats.lettre_plus_freq, '?');
+   CU_ASSERT_EQUAL(stats.nbr_categories, 0);
+   CU_ASSERT_EQUAL(stats.nbr_recettes, 0);
+   CU_ASSERT_STRING_EQUAL(stats.cat_avec_plus_recettes, "?");
+   CU_ASSERT_STRING_EQUAL(stats.recette_plus_longue, "?");
+}
+
+void test_calcul_nbr_categories() {
+   Liste_categorie liste;
+   initialiser_liste_categorie(&liste);
+
+   ajouter_categorie(&liste, "bbq");
+   ajouter_categorie(&liste, "soupe");
+   ajouter_categorie(&liste, "poisson");
+
+   int nbr_categories = calcul_nbr_categories(liste);
+
+   CU_ASSERT_EQUAL(nbr_categories, 3);
+
+   liberer_liste_categorie(&liste);
 }
 
