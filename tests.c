@@ -1,5 +1,6 @@
 #include "CUnit/Basic.h"
 #include "liste.h"
+#include "stats.h"
 #include <stdio.h>
 
 
@@ -14,6 +15,7 @@ void test_rechercher_par_categorie_mot_cle();
 void test_trier_liste_categorie();
 void test_liberer_liste_categorie();
 void test_initialiser_liste_categorie();
+void test_initialiser_statistiques();
 
 
    // Fonction d'initialisation du suite de tests
@@ -36,6 +38,7 @@ int main(){
    CU_add_test(suite, "test_trier_liste_categorie", test_trier_liste_categorie);
    CU_add_test(suite, "test_trier_liste_categorie", test_liberer_liste_categorie);
    CU_add_test(suite, "test_trier_liste_categorie", test_initialiser_liste_categorie);
+   CU_add_test(suite, "test_initialiser_statistiques", test_initialiser_statistiques());
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
    CU_basic_run_tests();
@@ -133,4 +136,18 @@ void test_initialiser_liste_categorie() {
     CU_ASSERT_EQUAL(liste.size, 0); 
 }
 
+void test_initialiser_statistiques() {
+    Statistiques stats;
+    initialiser_statistiques(&stats);
+
+
+    CU_ASSERT_EQUAL(stats.nbr_ligne_fichier, 0);
+    CU_ASSERT_EQUAL(stats.nbr_mot_sans_dbln, 0);
+    CU_ASSERT_EQUAL(stats.nbr_mot_avec_dbln, 0);
+    CU_ASSERT_EQUAL(stats.lettre_plus_freq, '?');
+    CU_ASSERT_EQUAL(stats.nbr_categories, 0);
+    CU_ASSERT_EQUAL(stats.nbr_recettes, 0);
+    CU_ASSERT_STRING_EQUAL(stats.cat_avec_plus_recettes, "?");
+    CU_ASSERT_STRING_EQUAL(stats.recette_plus_longue, "?");
+}
 
