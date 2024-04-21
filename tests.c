@@ -199,3 +199,21 @@ void test_cat_avec_plus_grand_nbr_recette() {
    liberer_liste_categorie(&liste);
 }
 
+void test_recette_la_plus_longue() {
+   Liste_categorie liste;
+   initialiser_liste_categorie(&liste);
+
+   ajouter_categorie(&liste, "bbq");
+   ajouter_recette_a_categorie(&liste, "bbq", "Boeuf Bourguignon");
+   ajouter_recette_a_categorie(&liste, "bbq", "Steak au poivre");
+   ajouter_categorie(&liste, "poisson");
+   ajouter_recette_a_categorie(&liste, "poisson", "Saumon Grille à la sauce hollandaise");
+
+   char *recette_longue = recette_la_plus_longue(liste);
+
+   CU_ASSERT_STRING_EQUAL(recette_longue, "Saumon Grille à la sauce hollandaise");
+
+   liberer_liste_categorie(&liste);
+}
+
+
