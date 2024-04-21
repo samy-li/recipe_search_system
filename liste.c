@@ -351,7 +351,7 @@ void rechercher_par_categorie_mot_cle(Liste_categorie * liste, char * categorie,
          }
          // Si aucune recette correspond au mot-cle
          if (!recette_trouvee) {
-            printf("Aucune recette ne correspond au mot-cle '%s' dans la categorie '%s'.\n", mot_cle, categorie);
+            printf("Aucun resultat trouve.\n", mot_cle, categorie);
          }
          break;
       }
@@ -359,6 +359,6 @@ void rechercher_par_categorie_mot_cle(Liste_categorie * liste, char * categorie,
    }
 
    if (!found) {
-      printf("La categorie '%s' n'existe pas.\n", categorie);
+      printf("Cette categorie '%s' n'existe pas.\n", categorie);
    }
 }
