@@ -77,8 +77,8 @@ char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste){
 
 char *recette_la_plus_longue(Liste_categorie liste){
    char *recette;
-   int recette_len;
-   int taille_max;
+   int recette_len = 0;
+   int taille_max = 0;
    while(liste.categorie_head != NULL){
       while(liste.categorie_head->liste_recette != NULL){
          recette_len = strlen(liste.categorie_head->liste_recette->nom_recette);
