@@ -13,6 +13,7 @@ void test_rechercher_par_categorie();
 void test_rechercher_par_categorie_mot_cle();
 void test_trier_liste_categorie();
 void test_liberer_liste_categorie();
+void test_initialiser_liste_categorie();
 
 
    // Fonction d'initialisation du suite de tests
@@ -35,6 +36,7 @@ int main(){
    CU_add_test(suite, "test_rechercher_par_categorie_mot_cle", test_rechercher_par_categorie_mot_cle);
    CU_add_test(suite, "test_trier_liste_categorie", test_trier_liste_categorie);
    CU_add_test(suite, "test_trier_liste_categorie", test_liberer_liste_categorie);
+   CU_add_test(suite, "test_trier_liste_categorie", test_initialiser_liste_categorie);
 
    CU_basic_set_mode(CU_BRM_VERBOSE);
    CU_basic_run_tests();
@@ -129,6 +131,16 @@ void test_liberer_liste_categorie() {
     
    CU_ASSERT_PTR_NULL(liste.categorie_head); 
    CU_ASSERT_EQUAL(liste.size, 0); 
+}
+
+void test_initialiser_liste_categorie() {
+   
+    Liste_categorie liste;
+    initialiser_liste_categorie(&liste);
+
+    
+    CU_ASSERT_PTR_NULL(liste.categorie_head); 
+    CU_ASSERT_EQUAL(liste.size, 0); 
 }
 
 
