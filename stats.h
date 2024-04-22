@@ -57,5 +57,14 @@ char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste);
  */
 char *recette_la_plus_longue(Liste_categorie liste);
 
+
+/**
+ * Calcule le nombre total de recettes.
+ * 
+ * @param nom_fichier - Le nom du fichier contenant les recettes.
+ * @return Le nombre total de recettes dans le fichier.
+ */
 int nbr_recette(char *nom_fichier);
+
+
 #endif
