@@ -46,7 +46,7 @@ Le programme est insensible à la casse pour toutes les recherches.
 
 ## Tests
 
-Le logiciel utilise la bibliothèque CUnit pour effectuer des tests unitaires afin de garantir le bon fonctionnement de ses fonctionnalités. Voici comment vous pouvez exécuter les tests unitaires :
+Le logiciel utilise la bibliothèque CUnit pour effectuer des tests unitaires afin de garantir le bon fonctionnement de ses fonctionnalités. Voici comment vous pouvez les exécuter :
 
 ### Installation de CUnit
 
