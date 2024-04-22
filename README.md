@@ -33,7 +33,7 @@ Une fois que vous avez compilé le programme, vous pouvez l'exécuter en utilisa
 
 Vous pouvez aussi exécuter le programme en activant les statistiques en spécifiant l'option `-S`, un fichier sera généré pour les contenir en utilisant de la commande suivant:
 
-   ``./main <nom_fichier_banque_de_recettes.txt -S <nom_fichier_sortie_statistiques.txt`` 
+   ``./main <nom_fichier_banque_de_recettes.txt> -S <nom_fichier_sortie_statistiques.txt`` 
 
 ## Instructions de recherche
 
@@ -46,7 +46,7 @@ Le programme est insensible à la casse pour toutes les recherches.
 
 ## Tests
 
-Le logiciel utilise la bibliothèque CUnit pour effectuer des tests unitaires afin de garantir le bon fonctionnement de ses fonctionnalités. Voici comment vous pouvez les exécuter :
+Le logiciel utilise la bibliothèque CUnit pour effectuer des tests unitaires afin de garantir le bon fonctionnement de ses fonctionnalités. Voici comment les exécuter :
 
 ### Installation de CUnit
 
