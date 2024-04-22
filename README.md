@@ -33,7 +33,7 @@ Une fois que vous avez compilé le programme, vous pouvez l'exécuter en utilisa
 
 Vous pouvez aussi exécuter le programme en activant les statistiques en spécifiant l'option `-S`, un fichier sera généré pour les contenir en utilisant de la commande suivant:
 
-   ``./main <nom_fichier_banque_de_recettes.txt -S <fichier_sortie_statitiques.txt`` 
+   ``./main <nom_fichier_banque_de_recettes.txt -S <nom_fichier_sortie_statistiques.txt`` 
 
 ## Instructions de recherche
 
