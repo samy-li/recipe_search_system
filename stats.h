@@ -48,6 +48,13 @@ int calcul_nbr_categories(Liste_categorie l);
  */
 char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste);
 
+
+/**
+ * Trouve la recette la plus longue (en termes de nombre de caracteres).
+ * 
+ * @param liste - La liste de categories a analyser.
+ * @return Le nom de la recette la plus longue.
+ */
 char *recette_la_plus_longue(Liste_categorie liste);
 
 int nbr_recette(char *nom_fichier);
