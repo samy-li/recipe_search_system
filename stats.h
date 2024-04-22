@@ -31,7 +31,12 @@ void mettre_ajour_statistiques(Statistiques *stats, int nbr_lignes_fichier, int 
 void ecrire_statistiques_fichier(const char *nom_fichier, Statistiques *stats);
 
 
-
+/**
+ * Calcule le nombre total de categories dans la liste.
+ * 
+ * @param l - La liste de catégories à analyser.
+ * @return Le nombre total de catégories dans la liste.
+ */
 int calcul_nbr_categories(Liste_categorie l);
 
 char *cat_avec_plus_grand_nbr_recette(Liste_categorie liste);
