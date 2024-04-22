@@ -1,6 +1,6 @@
 # Description
 
-Le logiciel  permet rechercher des recettes dans une banque de données de recettes. Il offre une interface en ligne de commande où les utilisateurs peuvent saisir des instructions de recherche pour trouver des recettes en fonction de catégories spécifiques ou de mots-clés. De plus, il permet aussi  de générer des statistiques sur les recherches effectuées et les fichiers utilisés.
+Le logiciel  permet rechercher des recettes dans une banque de données. Il offre une interface en ligne de commande où les utilisateurs peuvent saisir des instructions de recherche pour trouver des recettes en fonction de catégories spécifiques ou de mots-clés. De plus, il permet aussi  de générer des statistiques sur les données ainsi que les fichiers utilisés.
 
 ## Clonage du dépot
 
