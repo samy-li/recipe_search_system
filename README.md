@@ -7,6 +7,7 @@ Le logiciel  permet rechercher des recettes dans une banque de données. Il offr
 1. Assurez-vous d'avoir installé Git sur votre système. Si ce n'est pas déjà fait, vous pouvez le faire en utilisant la commande suivante sur Linux : ``sudo apt-get install git``
 
 2. Clonez le dépôt GitLab du projet en utilisant la commande suivante :
+
    ``git clone https://gitlab.info.uqam.ca/limani.samy/inf3135-hiver2024-tp3/``
 
 
@@ -20,6 +21,7 @@ Le logiciel  permet rechercher des recettes dans une banque de données. Il offr
 3. Utilisez le Makefile fourni pour compiler le programme en exécutant la commande suivante :
   ``make``
   ou vous pouvez le compiler manuellement à l'aide de la commande:
+  
   ``gcc main.c liste.c stats.c -o main``
 
 
